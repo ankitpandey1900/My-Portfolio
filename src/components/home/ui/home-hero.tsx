@@ -10,6 +10,7 @@ import { HOME_PLANET_CONFIG } from '../home-planet-config';
 import { HeroStarfield } from './hero-starfield';
 import { PlanetNav } from './planet-nav';
 import { TechDust } from './tech-dust';
+import { FloatingDock } from '@/components/ui/floating-dock';
 
 const IconX = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -1324,35 +1325,17 @@ export function HomeHero() {
               </span>
             </motion.div>
 
-            {/* Center: Social Icons (Larger and Spaced) */}
-            <div className="flex items-center justify-center gap-4">
-              {[
-                { name: 'X', Icon: IconX, href: 'https://x.com/ankitpandey190' },
-                {
-                  name: 'LinkedIn',
-                  Icon: IconLinkedIn,
-                  href: 'https://www.linkedin.com/in/ankitpandey1900/',
-                },
-                { name: 'GitHub', Icon: IconGitHub, href: 'https://github.com/ankitpandey1900' },
-                {
-                  name: 'Instagram',
-                  Icon: IconInstagram,
-                  href: 'https://www.instagram.com/ankit.pandey19/',
-                },
-                { name: 'Email', Icon: Mail, href: 'mailto:ankit1pandey11@gmail.com' },
-              ].map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group relative flex items-center justify-center w-12 h-12 rounded-2xl bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.15] hover:bg-white/[0.06] transition-all duration-300 overflow-hidden"
-                  aria-label={social.name}
-                >
-                  <div className="absolute inset-0 bg-white/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <social.Icon className="w-5 h-5 text-white/40 group-hover:text-white group-hover:scale-110 transition-all duration-300" />
-                </a>
-              ))}
+            {/* Center: Social Icons (Floating Dock) */}
+            <div className="flex items-center justify-center">
+              <FloatingDock
+                items={[
+                  { title: 'X', icon: <IconX className="h-full w-full text-white/40 group-hover:text-white transition-colors duration-300" />, href: 'https://x.com/ankitpandey190' },
+                  { title: 'LinkedIn', icon: <IconLinkedIn className="h-full w-full text-white/40 group-hover:text-white transition-colors duration-300" />, href: 'https://www.linkedin.com/in/ankitpandey1900/' },
+                  { title: 'GitHub', icon: <IconGitHub className="h-full w-full text-white/40 group-hover:text-white transition-colors duration-300" />, href: 'https://github.com/ankitpandey1900' },
+                  { title: 'Instagram', icon: <IconInstagram className="h-full w-full text-white/40 group-hover:text-white transition-colors duration-300" />, href: 'https://www.instagram.com/ankit.pandey19/' },
+                  { title: 'Email', icon: <Mail className="h-full w-full text-white/40 group-hover:text-white transition-colors duration-300" />, href: 'mailto:ankit1pandey11@gmail.com' },
+                ]}
+              />
             </div>
 
             {/* Right: Copyright */}
