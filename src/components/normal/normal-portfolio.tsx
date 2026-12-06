@@ -1,14 +1,15 @@
 import Image from 'next/image';
+import { MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { getProjectBySlug } from '@/content/projects';
 import { GithubHeatmap } from '@/components/ui/github-heatmap';
 import { ProjectLogo } from '@/components/ui/project-logo';
+import { ContactLinks } from './contact-links';
 import { ViewCounter } from './view-counter';
 import { NormalBanner } from './normal-banner';
 import { NormalShell } from './normal-shell';
 import {
   ABOUT_CONTENT,
-  CONTACT_INFO,
   EDUCATION,
   EXPERIENCE,
   PROJECTS,
@@ -99,17 +100,20 @@ export function NormalPortfolio() {
 <NormalShell>
         <div className="border border-nfg/10">
           <NormalBanner />
-          <div className="p-6 md:p-8">
-          <Image src="/assets/profile.webp" alt="Ankit Pandey" width={160} height={160} className="-mt-16 mb-4 size-24 rounded-full border-4 border-nbg object-cover" />
-          <h1 className="font-serif text-4xl md:text-5xl">{RESUME_PROFILE.name}</h1>
-          <p className="text-nfg/60 mt-2">{RESUME_PROFILE.headline}</p>
-          <p className="text-sm text-nfg/40 mt-1 flex items-center gap-4">{RESUME_PROFILE.location} <ViewCounter /></p>
-          <ul className="grid grid-cols-2 gap-4 mt-6 max-w-xs">
+          <div className="p-5 md:p-8 flex items-start gap-4 md:gap-6">
+            <Image src="/assets/profile.webp" alt="Ankit Pandey" width={160} height={160} className="size-20 md:size-28 shrink-0 rounded-2xl border-4 border-nfg/15 object-cover" />
+            <div className="min-w-0 flex-1">
+              <h1 className="font-serif text-3xl md:text-5xl">{RESUME_PROFILE.name}</h1>
+              <p className="text-nfg/60 mt-1">{RESUME_PROFILE.headline}</p>
+              <p className="text-sm text-nfg/40 mt-2 inline-flex items-center gap-1.5"><MapPin className="size-3.5" strokeWidth={1.5} />{RESUME_PROFILE.location}</p>
+            </div>
+            <ViewCounter />
+          </div>
+          <ul className="grid grid-cols-2 border-t border-nfg/10 divide-x divide-nfg/10">
             {RESUME_PROFILE.metrics.map((m) => (
-              <li key={m.label}><span className="block font-serif text-2xl tabular-nums">{m.value}</span><span className="block text-xs text-nfg/40 mt-1">{m.label}</span></li>
+              <li key={m.label} className="px-5 md:px-8 py-4"><span className="block font-serif text-2xl tabular-nums">{m.value}</span><span className="block text-xs text-nfg/40 mt-1">{m.label}</span></li>
             ))}
           </ul>
-          </div>
         </div>
 
         <Section title="About">
@@ -171,14 +175,7 @@ export function NormalPortfolio() {
         </Section>
 
         <Section title="Contact">
-          <ul className="space-y-1 text-sm">
-            <li><Link className="underline" href="/profile/contact">Send a message</Link></li>
-            <li><a className="underline" href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a></li>
-            <li><a className="underline" href="https://github.com/ankitpandey1900" {...ext}>GitHub</a></li>
-            <li><a className="underline" href={CONTACT_INFO.linkedin} {...ext}>LinkedIn</a></li>
-            <li><a className="underline" href={CONTACT_INFO.twitter} {...ext}>X</a></li>
-            <li><Link className="underline" href="/resume">Resume</Link></li>
-          </ul>
+          <ContactLinks />
         </Section>
     </NormalShell>
   );

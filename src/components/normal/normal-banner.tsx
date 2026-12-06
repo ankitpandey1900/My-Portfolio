@@ -3,12 +3,12 @@ import Image from 'next/image';
 export function NormalBanner() {
   return (
     <Image
-      src="/assets/banner.webp"
-      alt="Astronaut with Earth reflected in the helmet, surrounded by planets"
-      width={1199}
-      height={672}
+      src="/assets/profile-banner.webp"
+      alt="Finally you found me"
+      width={1080}
+      height={360}
       priority
-      className="w-full h-44 md:h-64 object-cover object-[50%_18%] block"
+      className="w-full h-auto block"
     />
   );
 }
