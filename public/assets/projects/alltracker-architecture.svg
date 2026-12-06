@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="system-ui,sans-serif" role="img" aria-label="AllTracker architecture: browser, offline data bridge, Vercel functions, Supabase, Gemini">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb02e"/></marker>
+    <style>.b{fill:#1b1b24;stroke:#ffffff22}.t{fill:#f4f4f8;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12px}.l{stroke:#ffb02e;stroke-width:1.5;fill:none;marker-end:url(#a)}.k{fill:#ffb02e;font-size:11px}</style>
+  </defs>
+  <rect width="900" height="440" rx="16" fill="#14141c"/>
+  <g transform="translate(28 22) scale(.2)"><rect width="180" height="180" rx="30" fill="#14141c" stroke="#ffffff22" stroke-width="6"/><path d="M40 136 L86 52 Q92 42 98 52 L142 136" fill="none" stroke="#f4f4f8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 120 L112 80" fill="none" stroke="#ffb02e" stroke-width="20" stroke-linecap="round"/></g>
+  <text x="76" y="46" class="t" font-size="18">AllTracker architecture</text>
+
+  <rect x="40" y="90" width="230" height="150" rx="12" class="b"/>
+  <text x="58" y="120" class="t">Browser</text>
+  <text x="58" y="144" class="s">Vanilla TypeScript + Vite</text>
+  <text x="58" y="164" class="s">.ui.ts HTML strings, manual DOM</text>
+  <text x="58" y="184" class="s">CSS variables for themes</text>
+  <text x="58" y="204" class="s">Timer · Integrity · Analytics</text>
+
+  <rect x="40" y="290" width="230" height="110" rx="12" class="b"/>
+  <text x="58" y="320" class="t">Local store</text>
+  <text x="58" y="344" class="s">localStorage / IndexedDB</text>
+  <text x="58" y="364" class="s">Saved on every tick, works offline</text>
+
+  <rect x="340" y="230" width="200" height="90" rx="12" fill="#2a2110" stroke="#ffb02e"/>
+  <text x="358" y="262" class="t">data-bridge.ts</text>
+  <text x="358" y="284" class="s">Pushes changes every 5 s</text>
+  <text x="358" y="302" class="s">Latest timestamp wins</text>
+
+  <rect x="340" y="60" width="200" height="90" rx="12" class="b" transform="translate(0 40)"/>
+  <text x="358" y="132" class="t">Vercel Functions</text>
+  <text x="358" y="154" class="s">Serverless API, scales to zero</text>
+
+  <rect x="620" y="90" width="240" height="100" rx="12" class="b"/>
+  <text x="638" y="120" class="t">Supabase · PostgreSQL</text>
+  <text x="638" y="144" class="s">Leaderboards, feed, sessions</text>
+  <text x="638" y="164" class="s">Better Auth for sign-in</text>
+
+  <rect x="620" y="250" width="240" height="90" rx="12" class="b"/>
+  <text x="638" y="280" class="t">Gemini API</text>
+  <text x="638" y="304" class="s">Maamu AI coach, last 30+ days</text>
+
+  <path class="l" d="M155 240 V290"/><text x="165" y="270" class="k">save</text>
+  <path class="l" d="M270 345 Q320 345 340 285"/>
+  <path class="l" d="M440 230 V190"/><text x="450" y="214" class="k">sync</text>
+  <path class="l" d="M540 120 H620"/>
+  <path class="l" d="M270 150 H340"/><text x="285" y="142" class="k">fetch</text>
+  <path class="l" d="M740 190 V250"/><text x="750" y="225" class="k">context</text>
+</svg>

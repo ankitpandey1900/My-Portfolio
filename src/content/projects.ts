@@ -35,7 +35,7 @@ V1 was literally HTML, CSS and JavaScript + localStorage. I made it for myself t
 I didn't plan for it to become this big when I started. I just kept building whatever I felt was missing. 
 Eventually, the app evolved into 7 massive core systems:
 
-![AllTracker Feature Systems](/assets/projects/alltracker-features.jpg)
+![AllTracker Feature Systems](/assets/projects/alltracker-features.svg)
 
 ### 1. Timer & Deep Work
 > "I wanted a proper focus timer, so I built one."
@@ -115,7 +115,7 @@ If someone asks, "Why didn't you just use React?", this is why.
 
 AllTracker is built using a **"Vanilla TypeScript"** architecture. This means no heavy frameworks like React, Vue, or Angular. Instead, we use raw JavaScript (TypeScript) to directly talk to the browser (the DOM). This makes the app incredibly fast, lightweight, and gives us total control over the animations and design.
 
-![Architecture Diagram](/assets/projects/alltracker-architecture.jpg)
+![Architecture Diagram](/assets/projects/alltracker-architecture.svg)
 
 ### The 3 Main Layers
 1. **Frontend**: Built with HTML, CSS, and TypeScript. We use **Vite** to bundle it into one blazing fast package. We inject raw HTML strings via \`.ui.ts\` files and bind logic manually via \`document.getElementById()\`.
