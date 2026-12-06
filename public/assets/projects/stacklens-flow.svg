@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="system-ui,sans-serif" role="img" aria-label="StackLens scan flow">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4d4d8"/></marker>
+<style>.b{fill:#1b1b24;stroke:#ffffff22}.t{fill:#f4f4f8;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12px}.k{fill:#d4d4d8;font-size:11px}.l{stroke:#d4d4d8;stroke-width:1.5;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="900" height="400" rx="16" fill="#14141c"/>
+<text x="28" y="40" class="t" font-size="18">One scan, start to finish</text>
+<rect x="30" y="70" width="190" height="80" rx="12" class="b"/>
+<text x="46" y="98" class="t">URL in</text>
+<text x="46" y="120" class="s">8 KB body, 25 scans/min</text>
+<path class="l" d="M220 110 H250"/>
+<rect x="250" y="70" width="190" height="80" rx="12" class="b"/>
+<text x="266" y="98" class="t">Validate + DNS</text>
+<text x="266" y="120" class="s">public IPs only, pinned</text>
+<path class="l" d="M440 110 H470"/>
+<rect x="470" y="70" width="190" height="80" rx="12" class="b"/>
+<text x="486" y="98" class="t">Static fetch</text>
+<text x="486" y="120" class="s">Undici, 5 redirects, Cheerio</text>
+<path class="l" d="M660 110 H690"/>
+<rect x="690" y="70" width="190" height="80" rx="12" class="b"/>
+<text x="706" y="98" class="t">Scripts on page?</text>
+<text x="706" y="120" class="s">no: check CSS in Node</text>
+<rect x="30" y="200" width="190" height="80" rx="12" class="b"/>
+<text x="46" y="228" class="t">Playwright Chromium</text>
+<text x="46" y="250" class="s">isolated, subresources via Node</text>
+<rect x="250" y="200" width="190" height="80" rx="12" class="b"/>
+<text x="266" y="228" class="t">Merge signals</text>
+<text x="266" y="250" class="s">static + browser, deduped</text>
+<rect x="470" y="200" width="190" height="80" rx="12" class="b" stroke="#d4d4d8" fill="#1f1d17"/>
+<text x="486" y="228" class="t">Detect</text>
+<text x="486" y="250" class="s">191 fingerprints, weighted</text>
+<rect x="690" y="200" width="190" height="80" rx="12" class="b"/>
+<text x="706" y="228" class="t">Result</text>
+<text x="706" y="250" class="s">18 categories, confidence</text>
+<path class="l" d="M815 150 V175 H125 V200"/><text x="830" y="172" class="k">script-heavy</text>
+<path class="l" d="M220 240 H250"/>
+<path class="l" d="M440 240 H470"/>
+<path class="l" d="M660 240 H690"/>
+<text x="30" y="330" class="s">No database, no accounts, no AI. If the browser step crashes, it falls back to static signals and says so in the notes.</text>
+<text x="30" y="352" class="s">A version is only shown when a rule can prove it. Otherwise it says "Version unknown".</text>
+</svg>

@@ -228,15 +228,74 @@ Optimizing edge functions for ultra-fast global response times.
     githubLink: "https://github.com/ankitpandey1900/ByteMap",
     accentColor: "from-amber-400 to-orange-500",
     content: `
-## Overview
+## How it started
 
-ByteMap is a fast, private disk space analyzer for Windows and macOS. It shows where your disk space actually went using an interactive treemap.
+I was tired of disk analyzers. Every one I tried was one of two things.
 
-### Highlights
+The old ones freeze the window while they scan, run on one thread, and look like Windows 98. The new commercial ones are built on Electron, sit at 400MB of RAM doing nothing, write a giant database to your SSD, and send telemetry. A tool that exists to free up space should not eat it.
 
-- Native-speed scanning written in Rust
-- Interactive, animated treemap
-- Zero database, zero telemetry, 100% offline
+> "If it's cleaning my disk, it better not leave anything on it."
+
+So I built ByteMap. A fast, private disk space analyzer for Windows and macOS that shows where your space actually went, as a treemap you can click through.
+
+## The 5 rules I set before writing code
+
+| Rule | What it means |
+| :--- | :--- |
+| **Zero database** | Everything lives in RAM. Close the app and it's gone. |
+| **Native Rust** | Scans run on real OS threads. A 1TB NVMe drive takes about 4 seconds. |
+| **80ms IPC throttle** | The UI gets ~12 updates a second, so it stays at 60 FPS. |
+| **Duplicate funnel** | I never hash every file. Most are dropped before a single byte is read. |
+| **Safe by default** | Deletes go to the Recycle Bin. System paths are blocked. |
+
+## Architecture
+
+Three layers. React on top, Rust underneath, Tauri 2 in the middle passing messages.
+
+![ByteMap Architecture](/assets/projects/bytemap-architecture.svg)
+
+### Why Tauri and not Electron
+Electron ships a whole Chromium and Node with every app. Tauri uses the webview your OS already has, so the app idles under 40MB. Directory walking and hashing run in compiled Rust, so there are no garbage collection pauses in the middle of a scan.
+
+### Why no database
+This was the decision I thought about the most. 
+
+- A saved scan goes stale fast. By Friday half the files from Tuesday have moved. If I act on old data I could tell you to delete something that isn't there anymore.
+- Your folder names are private. When you close the app, they should vanish.
+- A full index can take 500MB to 2GB. A cleaner shouldn't use the space it's trying to recover.
+
+The only things written to disk are your settings, and an optional tiny baseline file (about 35KB) if you press "Save Baseline Snapshot".
+
+## The scanner
+
+The first version sent one event to the UI per file. Scanning 100,000 files meant 100,000 messages and the window dropped to about 2 FPS. 
+
+Fix was simple. The scan runs on a background thread, folder sizes roll up into their parents as each file is found (so every file's metadata is read once), and progress goes out only every 80ms. A cancel flag is checked on every step, so pressing Cancel stops within milliseconds. A min-heap keeps just the top 100 largest files while walking, so nothing needs sorting at the end.
+
+## Finding duplicates without hashing everything
+
+Hashing 500,000 files would grind your disk. So it's a funnel, and it only runs when you press Find Duplicates.
+
+![Duplicate funnel](/assets/projects/bytemap-duplicates.svg)
+
+1. **Same size.** A file with a unique size can't have a twin. That drops about 95% with zero disk reads.
+2. **Same first 4KB.** Read only the start of each survivor. Different start, different file.
+3. **Full BLAKE3.** Only now do I read the whole file, in 64KB chunks. BLAKE3 runs at around 3.8 GB/s per core, so it keeps up with an NVMe drive.
+
+## The treemap
+
+Basic treemaps cut rectangles into thin slivers you can't read or click. ByteMap uses the squarified algorithm. It keeps adding items to a row while the tiles stay close to square, then locks the row and starts the next one. Every tile gets a colour from its name, so the same folder always looks the same.
+
+## Safe cleanup
+
+Deleting files is the scary part, so a path goes through four gates before anything happens: resolve symlinks and block \`../\` tricks, make sure it's inside the folder you scanned, check it against a blocklist (Windows, System32, /usr and so on), and re-check the file size on disk to make sure it hasn't changed since the scan. After that it goes to the Recycle Bin, not a permanent delete.
+
+## Technical decisions
+
+- **In-memory only instead of SQLite**: No stale data and nothing left behind. The price is that you re-scan every time you open the app. It's fast enough that I can live with it.
+- **Zustand for state**: One store, wiped on exit. Nothing to migrate.
+- **Signed auto-updates**: GitHub Actions signs each release with an Ed25519 key. The app checks the signature against the public key in its config and refuses the update if a single byte is off.
+- **Time Machine without a database**: A baseline is just folder paths and sizes, around 35KB for 300,000 files. Diff it against a new scan to see where 20GB went overnight.
 `
   },
   {
@@ -250,14 +309,59 @@ ByteMap is a fast, private disk space analyzer for Windows and macOS. It shows w
     githubLink: "https://github.com/ankitpandey1900/BuildBuddy",
     accentColor: "from-indigo-400 to-blue-500",
     content: `
-## Overview
+## How it started
 
-BuildBuddy is an offline desktop tool for codebase mapping and static analysis. It scans a local repository into files, symbols, call graphs, API routes, database tables and static findings, all stored in a local SQLite database.
+Every time I opened someone else's codebase, I did the same thing. Read files one by one until a map formed in my head. It's slow, and when I tried tools that promised to help, they wanted to send my source code to a server, and mixed real references with guesses.
 
-### Highlights
+I wanted something in between. A tool that reads a folder on my machine and tells me what's in it, with proof.
 
-- Runs on Windows, macOS and Linux
-- Zero telemetry, fully offline
+> "Don't tell me what you think it does. Show me the line."
+
+That became BuildBuddy. An offline desktop app that scans a local repo into files, symbols, call graphs, API routes, database tables and security findings, and keeps all of it in a local SQLite file.
+
+## What makes it different
+
+- **No AI.** It uses tree-sitter and SQLite. Same files in, same index out, every time.
+- **Evidence on everything.** Every edge, route and finding stores the file, the line range and a confidence label: \`confirmed\`, \`static\`, \`inferred\` or \`unknown\`. If I can't point at a line, it doesn't go in the database.
+- **Read-only.** It never runs your scripts, never calls npm or git, and can't export inside the folder it's analyzing.
+- **Incremental.** Files are hashed with BLAKE3, and only the ones that changed get parsed again.
+
+## How it's built
+
+Three pieces in one app. The important one is \`buildbuddy-core\`, a plain Rust library that does all the analysis and knows nothing about windows or buttons. That's why I could test every part of it alone. The Tauri shell owns the database and runs scans on background threads. The React side only talks to the shell through typed commands, and there's a test that fails if the two sides drift apart.
+
+## What happens when you press Analyze
+
+![BuildBuddy analysis pipeline](/assets/projects/buildbuddy-pipeline.svg)
+
+A few things I'm proud of in here:
+
+- Parsing runs on a worker pool with per-file limits, so one giant generated file can't stall a scan.
+- Findings are rebuilt every run. Each detector clears its own category and inserts what it finds now. Your dismissals survive because they're stored as keys in project settings, not on the finding row.
+- Cancel works between every stage.
+
+## What it finds
+
+- **Dependencies**: resolves imports including tsconfig aliases, Python dotted imports and go.mod packages. Flags import cycles and packages you declared but never use.
+- **APIs and tables**: Express, Next.js, FastAPI and Flask routes, plus the frontend calls that hit them. Tables from \`.sql\` and \`.prisma\` files.
+- **Security**: 21 token formats, \`.env\` files git would commit, SQL built from strings, eval, weak hashing, disabled TLS verification. Every finding has its CWE id. Secrets are stored as "Sensitive value redacted", never the value.
+- **Offline vulnerability check**: point it at a folder of OSV advisories and it matches your lockfiles. No network.
+
+## The rules I don't break
+
+1. Never run the project's code.
+2. Project files are opened read-only.
+3. Symlinks that leave the project root are skipped.
+4. No secrets on screen or in the database.
+5. No network during analysis. The only call the app makes is asking GitHub if there's a newer version of itself.
+6. Works without AI.
+
+## Technical decisions
+
+- **SQLite instead of in-memory** (the opposite of ByteMap): a code index is worth keeping between runs, and FTS5 gives me full-text search for free.
+- **Tree-sitter instead of regex**: a regex can't tell a function from a comment that looks like one. Right now it covers TypeScript/JavaScript, Python and Go. Go has no call graph yet, and I say that openly in the README.
+- **Mermaid for diagrams**: trimmed to the most connected nodes so they stay readable, exportable as .mmd, .svg or .png.
+- **Unsigned installers, for now**: releases ship with a SHA256SUMS file. Code signing costs money and I'd rather ship than wait.
 `
   },
   {
@@ -270,16 +374,58 @@ BuildBuddy is an offline desktop tool for codebase mapping and static analysis. 
     githubLink: "https://github.com/ankitpandey1900/StackLens",
     accentColor: "from-zinc-300 to-zinc-500",
     content: `
-## Overview
+## How it started
 
-Give StackLens any public URL and it detects the technologies behind the site, with versions, confidence levels and evidence. It has no database, no login and no external AI APIs. Results live only in your browser session.
+I kept looking at websites and wondering what they were built with. Browser extensions guess. Online tools want a login or send your URL to a database somewhere. I wanted one input box: paste a URL, get the stack, with the evidence for each answer.
 
-### How it works
+> "Never guess a version you can't prove."
 
-- Reads HTTP headers and HTML, then inspects linked CSS and JS bundles
-- Launches an isolated Playwright Chromium for script-heavy pages
-- Checks 191 rules across 18 categories, and never guesses a version it cannot prove
-- Blocks private and internal addresses before scanning
+That's the one rule StackLens is built around. It checks 191 technologies across 18 categories, shows how confident it is, and shows what it saw that made it say so. If it can't prove a version it says "Version unknown", and doesn't make one up.
+
+## What it doesn't have
+
+No database. No accounts. No Redis. No AI APIs. Scan history lives in your browser tab and is gone when you close it.
+
+## How a scan works
+
+![StackLens scan flow](/assets/projects/stacklens-flow.svg)
+
+1. **Static pass.** Fetch the page with Undici, follow up to 5 redirects by hand, and read headers, meta tags, scripts and stylesheets with Cheerio.
+2. **Browser pass, only if needed.** If the page has scripts, an isolated headless Chromium loads it, so I can see the hydrated DOM, CSS variables and \`window\` globals. Pages with no scripts skip this entirely.
+3. **Merge and detect.** Signals from both passes are combined and de-duplicated, then every fingerprint is scored against them.
+
+The progress screen streams real events over NDJSON while this runs, with a timer and a Cancel button.
+
+## Detection engine
+
+Each technology is a fingerprint with weighted rules: a header, a cookie name, a script URL, a CSS variable prefix, a DOM selector, a global. Every match adds its weight. A technology only shows up when the score passes its minimum and there's at least one piece of evidence, then it's High, Medium or Low confidence by score.
+
+Some of the choices that keep it honest:
+
+- WordPress does **not** imply PHP. PHP only shows up if a header or a same-origin \`.php\` link says so.
+- Tailwind is never guessed from class names like \`flex p-4\`. It needs real \`--tw-*\` variables or a Tailwind stylesheet.
+- A weak signal alone isn't enough. Fastly's \`x-served-by\` is worth 45 and its minimum is 70, so it needs a second clue.
+- Versions are ranked: an exact version beats a major-only one, and anything that doesn't parse is dropped.
+
+Adding a new technology takes two edits, one in the knowledge base and one fingerprint, and a test fails if they don't match 1 to 1.
+
+## Security: this thing fetches URLs for strangers
+
+A tool that fetches any URL you give it is a perfect SSRF target, so most of the work went here.
+
+- DNS is resolved first and private, internal and reserved IPv4/IPv6 addresses are rejected.
+- The connection is **pinned** to the IPs I just validated, so DNS can't change between the check and the fetch (rebinding).
+- Every redirect is re-validated.
+- Chromium never talks to the site directly. Every request is intercepted and sent through the same checked fetch in Node.
+- Limits: 8KB request body, 2048-char URL, 25 scans a minute per client, 4 at once, 25 second timeout, 2.5MB per page.
+- Cookie values and auth headers are stripped before anything is inspected. Only cookie names are kept.
+
+## Technical decisions
+
+- **One API route instead of a service**: simpler to run and reason about. The limiter is in memory, so it's per instance, and I'd move it to Redis before running this at scale.
+- **Browser step is optional**: Playwright is slow. Skipping it when there are no scripts keeps most scans fast.
+- **Fallback instead of failure**: if Chromium crashes, the scan continues on static signals and adds a note. But if it hits a blocked address or a bot challenge, the scan stops. That's a safety decision, not a bug.
+- **Next.js 16 + Astryx UI**: custom neutral theme, brand icons from simple-icons.
 `
   },
   {

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="system-ui,sans-serif" role="img" aria-label="ByteMap layers: React UI, Tauri IPC, Rust engine, OS">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb02e"/></marker>
+<style>.b{fill:#1b1b24;stroke:#ffffff22}.t{fill:#f4f4f8;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12px}.k{fill:#ffb02e;font-size:11px}.l{stroke:#ffb02e;stroke-width:1.5;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="900" height="420" rx="16" fill="#14141c"/>
+<text x="28" y="40" class="t" font-size="18">ByteMap architecture</text>
+<rect x="40" y="70" width="820" height="80" rx="12" class="b"/>
+<text x="56" y="98" class="t">React 19 UI</text>
+<text x="56" y="120" class="s">Dashboard, treemap, charts · Zustand store lives in RAM only and wipes on exit</text>
+<rect x="40" y="185" width="820" height="70" rx="12" class="b" stroke="#ffb02e" fill="#1f1d17"/>
+<text x="56" y="213" class="t">Tauri 2 IPC</text>
+<text x="56" y="235" class="s">start_scan and other commands going down · scan_progress events coming up every 80 ms</text>
+<rect x="40" y="290" width="820" height="80" rx="12" class="b"/>
+<text x="56" y="318" class="t">Rust engine</text>
+<text x="56" y="340" class="s">Single-pass WalkDir + min-heap  ·  3-stage duplicate finder (BLAKE3)  ·  PathValidator + OS Trash  ·  sysinfo drives</text>
+<path class="l" d="M450 150 V185"/>
+<path class="l" d="M450 255 V290"/>
+<text x="40" y="402" class="s">Runs on the OS: Windows (NTFS) · macOS (APFS) · Linux (ext4). No database, nothing written to disk.</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="system-ui,sans-serif" role="img" aria-label="BuildBuddy analysis pipeline">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#818cf8"/></marker>
+<style>.b{fill:#1b1b24;stroke:#ffffff22}.t{fill:#f4f4f8;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12px}.k{fill:#818cf8;font-size:11px}.l{stroke:#818cf8;stroke-width:1.5;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="900" height="400" rx="16" fill="#14141c"/>
+<text x="28" y="40" class="t" font-size="18">What happens when you press Analyze</text>
+<rect x="30" y="70" width="190" height="80" rx="12" class="b"/>
+<text x="46" y="98" class="t">Walk the folder</text>
+<text x="46" y="120" class="s">read-only</text>
+<path class="l" d="M220 110 H250"/>
+<rect x="250" y="70" width="190" height="80" rx="12" class="b"/>
+<text x="266" y="98" class="t">Skip ignored</text>
+<text x="266" y="120" class="s">.gitignore, defaults</text>
+<path class="l" d="M440 110 H470"/>
+<rect x="470" y="70" width="190" height="80" rx="12" class="b"/>
+<text x="486" y="98" class="t">Hash files</text>
+<text x="486" y="120" class="s">BLAKE3, skip unchanged</text>
+<path class="l" d="M660 110 H690"/>
+<rect x="690" y="70" width="190" height="80" rx="12" class="b"/>
+<text x="706" y="98" class="t">Parse changed files</text>
+<text x="706" y="120" class="s">tree-sitter, in parallel</text>
+<rect x="30" y="200" width="190" height="80" rx="12" class="b"/>
+<text x="46" y="228" class="t">Resolve imports + calls</text>
+<text x="46" y="250" class="s">tsconfig, Python, go.mod</text>
+<path class="l" d="M220 240 H250"/>
+<rect x="250" y="200" width="190" height="80" rx="12" class="b"/>
+<text x="266" y="228" class="t">Cycles, unused code</text>
+<text x="266" y="250" class="s">topology + unused</text>
+<path class="l" d="M440 240 H470"/>
+<rect x="470" y="200" width="190" height="80" rx="12" class="b"/>
+<text x="486" y="228" class="t">Routes + DB tables</text>
+<text x="486" y="250" class="s">Express, FastAPI, .sql</text>
+<path class="l" d="M660 240 H690"/>
+<rect x="690" y="200" width="190" height="80" rx="12" class="b"/>
+<text x="706" y="228" class="t">Findings</text>
+<text x="706" y="250" class="s">security, health, vulns</text>
+<path class="l" d="M830 150 V175 H125 V200"/>
+<rect x="30" y="320" width="840" height="56" rx="12" class="b" stroke="#818cf8" fill="#1f1d17"/>
+<text x="46" y="348" class="t">Local SQLite index</text>
+<text x="46" y="370" class="s">Every row points at a file, a line range and a confidence label</text>
+<path class="l" d="M450 280 V320"/>
+</svg>

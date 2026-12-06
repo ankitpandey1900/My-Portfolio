@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="system-ui,sans-serif" role="img" aria-label="ByteMap duplicate funnel">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb02e"/></marker>
+<style>.b{fill:#1b1b24;stroke:#ffffff22}.t{fill:#f4f4f8;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12px}.k{fill:#ffb02e;font-size:11px}.l{stroke:#ffb02e;stroke-width:1.5;fill:none;marker-end:url(#a)}</style></defs>
+<rect width="900" height="360" rx="16" fill="#14141c"/>
+<text x="28" y="40" class="t" font-size="18">Duplicate funnel: how 100,000 files become 200</text>
+<rect x="40" y="70" width="820" height="56" rx="12" class="b"/><text x="450" y="94" text-anchor="middle" class="t">Every scanned file</text><text x="450" y="114" text-anchor="middle" class="s">100,000 files, 0 bytes read</text>
+<rect x="170" y="140" width="560" height="56" rx="12" class="b"/><text x="450" y="164" text-anchor="middle" class="t">Same size in bytes</text><text x="450" y="184" text-anchor="middle" class="s">~5,000 left, 95,000 dropped with zero disk reads</text>
+<rect x="290" y="210" width="320" height="56" rx="12" class="b"/><text x="450" y="234" text-anchor="middle" class="t">Same first 4 KB (BLAKE3)</text><text x="450" y="254" text-anchor="middle" class="s">200 left, 4,800 dropped after reading only 4 KB each</text>
+<rect x="360" y="280" width="180" height="56" rx="12" class="b" stroke="#ffb02e" fill="#1f1d17"/><text x="450" y="304" text-anchor="middle" class="t">Full BLAKE3, 64 KB chunks</text><text x="450" y="324" text-anchor="middle" class="s">200 confirmed copies</text>
+</svg>
