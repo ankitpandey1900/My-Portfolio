@@ -1,39 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="system-ui,sans-serif" role="img" aria-label="StackLens scan flow">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d4d4d8"/></marker>
-<style>.b{fill:#1b1b24;stroke:#ffffff22}.t{fill:#f4f4f8;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12px}.k{fill:#d4d4d8;font-size:11px}.l{stroke:#d4d4d8;stroke-width:1.5;fill:none;marker-end:url(#a)}</style></defs>
-<rect width="900" height="400" rx="16" fill="#14141c"/>
-<text x="28" y="40" class="t" font-size="18">One scan, start to finish</text>
-<rect x="30" y="70" width="190" height="80" rx="12" class="b"/>
-<text x="46" y="98" class="t">URL in</text>
-<text x="46" y="120" class="s">8 KB body, 25 scans/min</text>
-<path class="l" d="M220 110 H250"/>
-<rect x="250" y="70" width="190" height="80" rx="12" class="b"/>
-<text x="266" y="98" class="t">Validate + DNS</text>
-<text x="266" y="120" class="s">public IPs only, pinned</text>
-<path class="l" d="M440 110 H470"/>
-<rect x="470" y="70" width="190" height="80" rx="12" class="b"/>
-<text x="486" y="98" class="t">Static fetch</text>
-<text x="486" y="120" class="s">Undici, 5 redirects, Cheerio</text>
-<path class="l" d="M660 110 H690"/>
-<rect x="690" y="70" width="190" height="80" rx="12" class="b"/>
-<text x="706" y="98" class="t">Scripts on page?</text>
-<text x="706" y="120" class="s">no: check CSS in Node</text>
-<rect x="30" y="200" width="190" height="80" rx="12" class="b"/>
-<text x="46" y="228" class="t">Playwright Chromium</text>
-<text x="46" y="250" class="s">isolated, subresources via Node</text>
-<rect x="250" y="200" width="190" height="80" rx="12" class="b"/>
-<text x="266" y="228" class="t">Merge signals</text>
-<text x="266" y="250" class="s">static + browser, deduped</text>
-<rect x="470" y="200" width="190" height="80" rx="12" class="b" stroke="#d4d4d8" fill="#1f1d17"/>
-<text x="486" y="228" class="t">Detect</text>
-<text x="486" y="250" class="s">191 fingerprints, weighted</text>
-<rect x="690" y="200" width="190" height="80" rx="12" class="b"/>
-<text x="706" y="228" class="t">Result</text>
-<text x="706" y="250" class="s">18 categories, confidence</text>
-<path class="l" d="M815 150 V175 H125 V200"/><text x="830" y="172" class="k">script-heavy</text>
-<path class="l" d="M220 240 H250"/>
-<path class="l" d="M440 240 H470"/>
-<path class="l" d="M660 240 H690"/>
-<text x="30" y="330" class="s">No database, no accounts, no AI. If the browser step crashes, it falls back to static signals and says so in the notes.</text>
-<text x="30" y="352" class="s">A version is only shown when a rule can prove it. Otherwise it says "Version unknown".</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="system-ui,sans-serif" role="img" aria-label="StackLens scan flow">
+<defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff10"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L9 5L0 9z" fill="#d4d4d8"/></marker>
+<style>.t{fill:#f1f1f5;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12.5px}.m{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}.n{fill:#14141c;font-size:12px;font-weight:700}.h{fill:#f1f1f5;font-size:20px;font-weight:600}</style></defs>
+<rect width="1000" height="540" rx="16" fill="#0f0f15"/><rect width="1000" height="540" rx="16" fill="url(#g)"/>
+<text x="28" y="40" class="h">One scan, start to finish</text><text x="28" y="60" class="s">Stateless: no database, no accounts, no AI. SSRF-hardened at every network edge.</text>
+<rect x="24" y="84" width="952" height="170" rx="14" fill="#ffffff04" stroke="#ffffff22" stroke-dasharray="4 5"/><text x="40" y="106" class="m" fill="#8e8ea0">ADMISSION + STATIC</text>
+<rect x="24" y="278" width="952" height="170" rx="14" fill="#ffffff04" stroke="#ffffff22" stroke-dasharray="4 5"/><text x="40" y="300" class="m" fill="#8e8ea0">BROWSER + DETECTION</text>
+<rect x="44" y="116" width="212" height="118" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="44" y="126" width="3" height="98" rx="1.5" fill="#d4d4d8"/><circle cx="66" cy="138" r="11" fill="#d4d4d8"/><text x="66" y="142.5" text-anchor="middle" class="n">1</text><text x="86" y="142" class="t">Client check</text><text x="62" y="166" class="s" >trim, add https://, block</text><text x="62" y="183" class="s" >creds and odd ports</text><text x="244" y="222" text-anchor="end" class="m" fill="#d4d4d8">url-syntax.ts</text>
+<rect x="276" y="116" width="212" height="118" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="276" y="126" width="3" height="98" rx="1.5" fill="#d4d4d8"/><circle cx="298" cy="138" r="11" fill="#d4d4d8"/><text x="298" y="142.5" text-anchor="middle" class="n">2</text><text x="318" y="142" class="t">API guards</text><text x="294" y="166" class="s" >8 KB body · 2048 chars</text><text x="294" y="183" class="s" >25/min · 4 concurrent · 25 s</text><text x="476" y="222" text-anchor="end" class="m" fill="#d4d4d8">api/scan/route.ts</text>
+<rect x="508" y="116" width="212" height="118" rx="10" fill="#1d1b16" stroke="#d4d4d8"/><rect x="508" y="126" width="3" height="98" rx="1.5" fill="#d4d4d8"/><circle cx="530" cy="138" r="11" fill="#d4d4d8"/><text x="530" y="142.5" text-anchor="middle" class="n">3</text><text x="550" y="142" class="t">Validate + pin</text><text x="526" y="166" class="s" >DNS → public IPs only</text><text x="526" y="183" class="s" >pin IPs in Undici agent</text><text x="708" y="222" text-anchor="end" class="m" fill="#d4d4d8">url-validation.ts</text>
+<rect x="740" y="116" width="216" height="118" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="740" y="126" width="3" height="98" rx="1.5" fill="#d4d4d8"/><circle cx="762" cy="138" r="11" fill="#d4d4d8"/><text x="762" y="142.5" text-anchor="middle" class="n">4</text><text x="782" y="142" class="t">Static fetch</text><text x="758" y="166" class="s" >5 manual redirects, revalidated</text><text x="758" y="183" class="s" >Cheerio: meta, scripts, CSS</text><text x="944" y="222" text-anchor="end" class="m" fill="#d4d4d8">fetch-website.ts</text>
+<path d="M256 175H276" fill="none" stroke="#d4d4d8" stroke-width="1.6"  marker-end="url(#a)"/>
+<path d="M488 175H508" fill="none" stroke="#d4d4d8" stroke-width="1.6"  marker-end="url(#a)"/>
+<path d="M720 175H740" fill="none" stroke="#d4d4d8" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="44" y="310" width="212" height="118" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="44" y="320" width="3" height="98" rx="1.5" fill="#d4d4d8"/><circle cx="66" cy="332" r="11" fill="#d4d4d8"/><text x="66" y="336.5" text-anchor="middle" class="n">5</text><text x="86" y="336" class="t">Playwright</text><text x="62" y="360" class="s" >isolated Chromium, only if</text><text x="62" y="377" class="s" >scripts exist; routed via Node</text><text x="244" y="416" text-anchor="end" class="m" fill="#d4d4d8">browser-scanner.ts</text>
+<rect x="276" y="310" width="212" height="118" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="276" y="320" width="3" height="98" rx="1.5" fill="#d4d4d8"/><circle cx="298" cy="332" r="11" fill="#d4d4d8"/><text x="298" y="336.5" text-anchor="middle" class="n">6</text><text x="318" y="336" class="t">Merge signals</text><text x="294" y="360" class="s" >static + browser, deduped</text><text x="476" y="416" text-anchor="end" class="m" fill="#d4d4d8">scan-website.ts</text>
+<rect x="508" y="310" width="212" height="118" rx="10" fill="#1d1b16" stroke="#d4d4d8"/><rect x="508" y="320" width="3" height="98" rx="1.5" fill="#d4d4d8"/><circle cx="530" cy="332" r="11" fill="#d4d4d8"/><text x="530" y="336.5" text-anchor="middle" class="n">7</text><text x="550" y="336" class="t">Detect</text><text x="526" y="360" class="s" >191 fingerprints, weighted</text><text x="526" y="377" class="s" >exact > major > unknown</text><text x="708" y="416" text-anchor="end" class="m" fill="#d4d4d8">detector.ts</text>
+<rect x="740" y="310" width="216" height="118" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="740" y="320" width="3" height="98" rx="1.5" fill="#d4d4d8"/><circle cx="762" cy="332" r="11" fill="#d4d4d8"/><text x="762" y="336.5" text-anchor="middle" class="n">8</text><text x="782" y="336" class="t">ScanResult</text><text x="758" y="360" class="s" >18 categories, High/Med/Low</text><text x="758" y="377" class="s" >evidence kept per match</text><text x="944" y="416" text-anchor="end" class="m" fill="#d4d4d8">NDJSON stream</text>
+<path d="M848 234V262H150V310" fill="none" stroke="#d4d4d8" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="448.2" y="252" width="103.60000000000001" height="20" rx="10" fill="#0f0f15" stroke="#d4d4d8" stroke-opacity=".5"/><text x="500" y="266" text-anchor="middle" class="m" fill="#d4d4d8">script present</text>
+<path d="M256 369H276" fill="none" stroke="#d4d4d8" stroke-width="1.6"  marker-end="url(#a)"/>
+<path d="M488 369H508" fill="none" stroke="#d4d4d8" stroke-width="1.6"  marker-end="url(#a)"/>
+<path d="M720 369H740" fill="none" stroke="#d4d4d8" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="24" y="468" width="952" height="56" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="24" y="478" width="3" height="36" rx="1.5" fill="#d4d4d8"/><text x="42" y="494" class="t">Failure policy</text><text x="42" y="518" class="s" >Chromium crash → continue on static signals + note. Blocked address or bot challenge → stop the scan.</text>
 </svg>

@@ -1,10 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="system-ui,sans-serif" role="img" aria-label="ByteMap duplicate funnel">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb02e"/></marker>
-<style>.b{fill:#1b1b24;stroke:#ffffff22}.t{fill:#f4f4f8;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12px}.k{fill:#ffb02e;font-size:11px}.l{stroke:#ffb02e;stroke-width:1.5;fill:none;marker-end:url(#a)}</style></defs>
-<rect width="900" height="360" rx="16" fill="#14141c"/>
-<text x="28" y="40" class="t" font-size="18">Duplicate funnel: how 100,000 files become 200</text>
-<rect x="40" y="70" width="820" height="56" rx="12" class="b"/><text x="450" y="94" text-anchor="middle" class="t">Every scanned file</text><text x="450" y="114" text-anchor="middle" class="s">100,000 files, 0 bytes read</text>
-<rect x="170" y="140" width="560" height="56" rx="12" class="b"/><text x="450" y="164" text-anchor="middle" class="t">Same size in bytes</text><text x="450" y="184" text-anchor="middle" class="s">~5,000 left, 95,000 dropped with zero disk reads</text>
-<rect x="290" y="210" width="320" height="56" rx="12" class="b"/><text x="450" y="234" text-anchor="middle" class="t">Same first 4 KB (BLAKE3)</text><text x="450" y="254" text-anchor="middle" class="s">200 left, 4,800 dropped after reading only 4 KB each</text>
-<rect x="360" y="280" width="180" height="56" rx="12" class="b" stroke="#ffb02e" fill="#1f1d17"/><text x="450" y="304" text-anchor="middle" class="t">Full BLAKE3, 64 KB chunks</text><text x="450" y="324" text-anchor="middle" class="s">200 confirmed copies</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" font-family="system-ui,sans-serif" role="img" aria-label="ByteMap duplicate funnel">
+<defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff10"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L9 5L0 9z" fill="#ffb02e"/></marker>
+<style>.t{fill:#f1f1f5;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12.5px}.m{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}.n{fill:#14141c;font-size:12px;font-weight:700}.h{fill:#f1f1f5;font-size:20px;font-weight:600}</style></defs>
+<rect width="1000" height="440" rx="16" fill="#0f0f15"/><rect width="1000" height="440" rx="16" fill="url(#g)"/>
+<text x="28" y="40" class="h">Duplicate funnel</text><text x="28" y="60" class="s">100,000 files in, 200 confirmed copies out. Most files never get read.</text>
+<text x="500" y="92" text-anchor="middle" class="m" fill="#8e8ea0">files left</text><text x="700" y="92" class="m" fill="#8e8ea0">disk read</text><text x="860" y="92" class="m" fill="#8e8ea0">dropped</text>
+<rect x="24" y="108" width="555" height="64" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="24" y="118" width="3" height="44" rx="1.5" fill="#ffb02e"/><circle cx="46" cy="130" r="11" fill="#ffb02e"/><text x="46" y="134.5" text-anchor="middle" class="n">1</text><text x="66" y="134" class="t">All scanned files</text><text x="42" y="158" class="s" >from the in-memory tree</text>
+<text x="500" y="146" text-anchor="middle" class="t" fill="#ffb02e">100,000</text>
+<text x="700" y="146" class="m" fill="#f1f1f5">0 B</text><text x="860" y="146" class="m" fill="#8e8ea0">—</text>
+<path d="M301.5 172V188" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="24" y="188" width="368" height="64" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="24" y="198" width="3" height="44" rx="1.5" fill="#ffb02e"/><circle cx="46" cy="210" r="11" fill="#ffb02e"/><text x="46" y="214.5" text-anchor="middle" class="n">2</text><text x="66" y="214" class="t">Same size in bytes</text><text x="42" y="238" class="s" >unique size = no twin</text>
+<text x="500" y="226" text-anchor="middle" class="t" fill="#ffb02e">~5,000</text>
+<text x="700" y="226" class="m" fill="#f1f1f5">0 B</text><text x="860" y="226" class="m" fill="#8e8ea0">95,000</text>
+<path d="M208 252V268" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="24" y="268" width="225" height="64" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="24" y="278" width="3" height="44" rx="1.5" fill="#ffb02e"/><circle cx="46" cy="290" r="11" fill="#ffb02e"/><text x="46" y="294.5" text-anchor="middle" class="n">3</text><text x="66" y="294" class="t">Same first 4 KB</text><text x="42" y="318" class="s" >BLAKE3 prefix hash</text>
+<text x="500" y="306" text-anchor="middle" class="t" fill="#ffb02e">200</text>
+<text x="700" y="306" class="m" fill="#f1f1f5">4 KB / file</text><text x="860" y="306" class="m" fill="#8e8ea0">4,800</text>
+<path d="M136.5 332V348" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="24" y="348" width="153.5" height="64" rx="10" fill="#1d1b16" stroke="#ffb02e"/><rect x="24" y="358" width="3" height="44" rx="1.5" fill="#ffb02e"/><circle cx="46" cy="370" r="11" fill="#ffb02e"/><text x="46" y="374.5" text-anchor="middle" class="n">4</text><text x="66" y="374" class="t">Full BLAKE3</text><text x="42" y="398" class="s" >64 KB streamed chunks</text>
+<text x="500" y="386" text-anchor="middle" class="t" fill="#ffb02e">200</text>
+<text x="700" y="386" class="m" fill="#f1f1f5">whole file</text><text x="860" y="386" class="m" fill="#8e8ea0">0</text>
+<text x="24" y="430" text-anchor="start" class="s">BLAKE3 hashes at ~3.8 GB/s per core with SIMD, fast enough to keep up with an NVMe drive.</text>
 </svg>

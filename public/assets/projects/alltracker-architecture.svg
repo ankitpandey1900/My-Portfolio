@@ -1,46 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" font-family="system-ui,sans-serif" role="img" aria-label="AllTracker architecture: browser, offline data bridge, Vercel functions, Supabase, Gemini">
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb02e"/></marker>
-    <style>.b{fill:#1b1b24;stroke:#ffffff22}.t{fill:#f4f4f8;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12px}.l{stroke:#ffb02e;stroke-width:1.5;fill:none;marker-end:url(#a)}.k{fill:#ffb02e;font-size:11px}</style>
-  </defs>
-  <rect width="900" height="440" rx="16" fill="#14141c"/>
-  <g transform="translate(28 22) scale(.2)"><rect width="180" height="180" rx="30" fill="#14141c" stroke="#ffffff22" stroke-width="6"/><path d="M40 136 L86 52 Q92 42 98 52 L142 136" fill="none" stroke="#f4f4f8" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 120 L112 80" fill="none" stroke="#ffb02e" stroke-width="20" stroke-linecap="round"/></g>
-  <text x="76" y="46" class="t" font-size="18">AllTracker architecture</text>
-
-  <rect x="40" y="90" width="230" height="150" rx="12" class="b"/>
-  <text x="58" y="120" class="t">Browser</text>
-  <text x="58" y="144" class="s">Vanilla TypeScript + Vite</text>
-  <text x="58" y="164" class="s">.ui.ts HTML strings, manual DOM</text>
-  <text x="58" y="184" class="s">CSS variables for themes</text>
-  <text x="58" y="204" class="s">Timer · Integrity · Analytics</text>
-
-  <rect x="40" y="290" width="230" height="110" rx="12" class="b"/>
-  <text x="58" y="320" class="t">Local store</text>
-  <text x="58" y="344" class="s">localStorage / IndexedDB</text>
-  <text x="58" y="364" class="s">Saved on every tick, works offline</text>
-
-  <rect x="340" y="230" width="200" height="90" rx="12" fill="#2a2110" stroke="#ffb02e"/>
-  <text x="358" y="262" class="t">data-bridge.ts</text>
-  <text x="358" y="284" class="s">Pushes changes every 5 s</text>
-  <text x="358" y="302" class="s">Latest timestamp wins</text>
-
-  <rect x="340" y="60" width="200" height="90" rx="12" class="b" transform="translate(0 40)"/>
-  <text x="358" y="132" class="t">Vercel Functions</text>
-  <text x="358" y="154" class="s">Serverless API, scales to zero</text>
-
-  <rect x="620" y="90" width="240" height="100" rx="12" class="b"/>
-  <text x="638" y="120" class="t">Supabase · PostgreSQL</text>
-  <text x="638" y="144" class="s">Leaderboards, feed, sessions</text>
-  <text x="638" y="164" class="s">Better Auth for sign-in</text>
-
-  <rect x="620" y="250" width="240" height="90" rx="12" class="b"/>
-  <text x="638" y="280" class="t">Gemini API</text>
-  <text x="638" y="304" class="s">Maamu AI coach, last 30+ days</text>
-
-  <path class="l" d="M155 240 V290"/><text x="165" y="270" class="k">save</text>
-  <path class="l" d="M270 345 Q320 345 340 285"/>
-  <path class="l" d="M440 230 V190"/><text x="450" y="214" class="k">sync</text>
-  <path class="l" d="M540 120 H620"/>
-  <path class="l" d="M270 150 H340"/><text x="285" y="142" class="k">fetch</text>
-  <path class="l" d="M740 190 V250"/><text x="750" y="225" class="k">context</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="system-ui,sans-serif" role="img" aria-label="AllTracker architecture">
+<defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff10"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L9 5L0 9z" fill="#ffb02e"/></marker>
+<style>.t{fill:#f1f1f5;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12.5px}.m{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}.n{fill:#14141c;font-size:12px;font-weight:700}.h{fill:#f1f1f5;font-size:20px;font-weight:600}</style></defs>
+<rect width="1000" height="520" rx="16" fill="#0f0f15"/><rect width="1000" height="520" rx="16" fill="url(#g)"/>
+<text x="28" y="40" class="h">AllTracker architecture</text><text x="28" y="60" class="s">Vanilla TypeScript client, offline-first sync, serverless API</text>
+<rect x="24" y="84" width="360" height="408" rx="14" fill="#ffffff04" stroke="#ffffff22" stroke-dasharray="4 5"/><text x="40" y="106" class="m" fill="#8e8ea0">CLIENT · browser</text>
+<rect x="416" y="84" width="230" height="408" rx="14" fill="#ffffff04" stroke="#ffffff22" stroke-dasharray="4 5"/><text x="432" y="106" class="m" fill="#8e8ea0">API · vercel</text>
+<rect x="678" y="84" width="298" height="408" rx="14" fill="#ffffff04" stroke="#ffffff22" stroke-dasharray="4 5"/><text x="694" y="106" class="m" fill="#8e8ea0">DATA + AI</text>
+<rect x="44" y="116" width="320" height="70" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="44" y="126" width="3" height="50" rx="1.5" fill="#ffb02e"/><text x="62" y="142" class="t">UI layer</text><text x="62" y="166" class="s" >.ui.ts HTML strings, manual DOM</text><text x="62" y="183" class="s" >CSS variables for themes</text>
+<rect x="44" y="206" width="320" height="70" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="44" y="216" width="3" height="50" rx="1.5" fill="#ffb02e"/><text x="62" y="232" class="t">Feature modules</text><text x="62" y="256" class="s" >timer · integrity · gamification</text><text x="62" y="273" class="s" >social · analytics · admin</text>
+<rect x="44" y="296" width="320" height="70" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="44" y="306" width="3" height="50" rx="1.5" fill="#ffb02e"/><text x="62" y="322" class="t">Local store</text><text x="62" y="346" class="s" >localStorage / IndexedDB</text><text x="62" y="363" class="s" >written on every tick</text>
+<rect x="44" y="386" width="320" height="86" rx="10" fill="#1d1b16" stroke="#ffb02e"/><rect x="44" y="396" width="3" height="66" rx="1.5" fill="#ffb02e"/><text x="62" y="412" class="t">data-bridge.ts</text><text x="62" y="436" class="s" >pushes dirty changes every 5 s</text><text x="62" y="453" class="s" >latest timestamp wins on conflict</text><text x="352" y="460" text-anchor="end" class="m" fill="#ffb02e">offline-first</text>
+<rect x="436" y="126" width="190" height="80" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="436" y="136" width="3" height="60" rx="1.5" fill="#ffb02e"/><text x="454" y="152" class="t">Better Auth</text><text x="454" y="176" class="s" >sessions, sign-in</text>
+<rect x="436" y="246" width="190" height="100" rx="10" fill="#1d1b16" stroke="#ffb02e"/><rect x="436" y="256" width="3" height="80" rx="1.5" fill="#ffb02e"/><text x="454" y="272" class="t">Serverless functions</text><text x="454" y="296" class="s" >scale to zero</text><text x="454" y="313" class="s" >JSON over HTTPS</text><text x="614" y="334" text-anchor="end" class="m" fill="#ffb02e">/api/*</text>
+<rect x="698" y="116" width="258" height="100" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="698" y="126" width="3" height="80" rx="1.5" fill="#ffb02e"/><text x="716" y="142" class="t">Supabase</text><text x="716" y="166" class="s" >PostgreSQL</text><text x="716" y="183" class="s" >leaderboards · feed · sessions</text><text x="944" y="204" text-anchor="end" class="m" fill="#ffb02e">SQL</text>
+<rect x="698" y="266" width="258" height="100" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="698" y="276" width="3" height="80" rx="1.5" fill="#ffb02e"/><text x="716" y="292" class="t">Gemini API</text><text x="716" y="316" class="s" >Maamu coach</text><text x="716" y="333" class="s" >reads your last 30+ days</text><text x="944" y="354" text-anchor="end" class="m" fill="#ffb02e">HTTPS</text>
+<path d="M204 186V206" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<path d="M204 276V296" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<path d="M204 366V386" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="161.8" y="366" width="84.4" height="20" rx="10" fill="#0f0f15" stroke="#ffb02e" stroke-opacity=".5"/><text x="204" y="380" text-anchor="middle" class="m" fill="#ffb02e">dirty queue</text>
+<path d="M364 429H400V320H436" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="364.2" y="358" width="71.6" height="20" rx="10" fill="#0f0f15" stroke="#ffb02e" stroke-opacity=".5"/><text x="400" y="372" text-anchor="middle" class="m" fill="#ffb02e">POST sync</text>
+<path d="M531 246V206" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="504.8" y="216" width="52.400000000000006" height="20" rx="10" fill="#0f0f15" stroke="#ffb02e" stroke-opacity=".5"/><text x="531" y="230" text-anchor="middle" class="m" fill="#ffb02e">verify</text>
+<path d="M626 296H660V166H698" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="637" y="226" width="46" height="20" rx="10" fill="#0f0f15" stroke="#ffb02e" stroke-opacity=".5"/><text x="660" y="240" text-anchor="middle" class="m" fill="#ffb02e">query</text>
+<path d="M626 316H698" fill="none" stroke="#ffb02e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="635.8" y="306" width="52.400000000000006" height="20" rx="10" fill="#0f0f15" stroke="#ffb02e" stroke-opacity=".5"/><text x="662" y="320" text-anchor="middle" class="m" fill="#ffb02e">prompt</text>
+<text x="698" y="420" text-anchor="start" class="s">Same app, two modes: works fully offline,</text>
+<text x="698" y="438" text-anchor="start" class="s">syncs the moment a connection exists.</text>
 </svg>

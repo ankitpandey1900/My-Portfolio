@@ -1,18 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="system-ui,sans-serif" role="img" aria-label="ByteMap layers: React UI, Tauri IPC, Rust engine, OS">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb02e"/></marker>
-<style>.b{fill:#1b1b24;stroke:#ffffff22}.t{fill:#f4f4f8;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12px}.k{fill:#ffb02e;font-size:11px}.l{stroke:#ffb02e;stroke-width:1.5;fill:none;marker-end:url(#a)}</style></defs>
-<rect width="900" height="420" rx="16" fill="#14141c"/>
-<text x="28" y="40" class="t" font-size="18">ByteMap architecture</text>
-<rect x="40" y="70" width="820" height="80" rx="12" class="b"/>
-<text x="56" y="98" class="t">React 19 UI</text>
-<text x="56" y="120" class="s">Dashboard, treemap, charts · Zustand store lives in RAM only and wipes on exit</text>
-<rect x="40" y="185" width="820" height="70" rx="12" class="b" stroke="#ffb02e" fill="#1f1d17"/>
-<text x="56" y="213" class="t">Tauri 2 IPC</text>
-<text x="56" y="235" class="s">start_scan and other commands going down · scan_progress events coming up every 80 ms</text>
-<rect x="40" y="290" width="820" height="80" rx="12" class="b"/>
-<text x="56" y="318" class="t">Rust engine</text>
-<text x="56" y="340" class="s">Single-pass WalkDir + min-heap  ·  3-stage duplicate finder (BLAKE3)  ·  PathValidator + OS Trash  ·  sysinfo drives</text>
-<path class="l" d="M450 150 V185"/>
-<path class="l" d="M450 255 V290"/>
-<text x="40" y="402" class="s">Runs on the OS: Windows (NTFS) · macOS (APFS) · Linux (ext4). No database, nothing written to disk.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="system-ui,sans-serif" role="img" aria-label="ByteMap architecture">
+<defs><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff10"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 1L9 5L0 9z" fill="#ffb02e"/></marker>
+<style>.t{fill:#f1f1f5;font-size:15px;font-weight:600}.s{fill:#9a9aab;font-size:12.5px}.m{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}.n{fill:#14141c;font-size:12px;font-weight:700}.h{fill:#f1f1f5;font-size:20px;font-weight:600}</style></defs>
+<rect width="1000" height="520" rx="16" fill="#0f0f15"/><rect width="1000" height="520" rx="16" fill="url(#g)"/>
+<text x="28" y="40" class="h">ByteMap architecture</text><text x="28" y="60" class="s">Three layers, one rule: nothing is written to disk</text>
+<rect x="24" y="80" width="952" height="120" rx="14" fill="#ffffff04" stroke="#ffffff22" stroke-dasharray="4 5"/><text x="40" y="102" class="m" fill="#8e8ea0">PRESENTATION · react 19</text>
+<rect x="24" y="222" width="952" height="70" rx="14" fill="#ffffff04" stroke="#ffffff22" stroke-dasharray="4 5"/><text x="40" y="244" class="m" fill="#8e8ea0">IPC · tauri 2</text>
+<rect x="24" y="314" width="952" height="170" rx="14" fill="#ffffff04" stroke="#ffffff22" stroke-dasharray="4 5"/><text x="40" y="336" class="m" fill="#8e8ea0">ENGINE · rust</text>
+<rect x="44" y="108" width="290" height="80" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="44" y="118" width="3" height="60" rx="1.5" fill="#ffb02e"/><text x="62" y="134" class="t">Views</text><text x="62" y="158" class="s" >dashboard · treemap · explore</text><text x="62" y="175" class="s" >large files · duplicates · cleanup</text>
+<rect x="354" y="108" width="290" height="80" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="354" y="118" width="3" height="60" rx="1.5" fill="#ffb02e"/><text x="372" y="134" class="t">Squarified treemap</text><text x="372" y="158" class="s" >tiles stay close to 1:1</text><text x="372" y="175" class="s" >colour from folder name</text>
+<rect x="664" y="108" width="292" height="80" rx="10" fill="#1d1b16" stroke="#ffb02e"/><rect x="664" y="118" width="3" height="60" rx="1.5" fill="#ffb02e"/><text x="682" y="134" class="t">Zustand store</text><text x="682" y="158" class="s" >100% in RAM, wiped on exit</text><text x="944" y="176" text-anchor="end" class="m" fill="#ffb02e">no persistence</text>
+<rect x="44" y="334" width="220" height="130" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="44" y="344" width="3" height="110" rx="1.5" fill="#ffb02e"/><text x="62" y="360" class="t">Scanner</text><text x="62" y="384" class="s" >WalkDir, single pass</text><text x="62" y="401" class="s" >prefix rollup into parents</text><text x="62" y="418" class="s" >top-100 min-heap</text><text x="252" y="452" text-anchor="end" class="m" fill="#ffb02e">scanner/</text>
+<rect x="284" y="334" width="220" height="130" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="284" y="344" width="3" height="110" rx="1.5" fill="#ffb02e"/><text x="302" y="360" class="t">Duplicates</text><text x="302" y="384" class="s" >size → 4 KB → full</text><text x="302" y="401" class="s" >BLAKE3, 64 KB chunks</text><text x="302" y="418" class="s" >runs on demand only</text><text x="492" y="452" text-anchor="end" class="m" fill="#ffb02e">duplicates/</text>
+<rect x="524" y="334" width="220" height="130" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="524" y="344" width="3" height="110" rx="1.5" fill="#ffb02e"/><text x="542" y="360" class="t">Cleanup</text><text x="542" y="384" class="s" >PathValidator, 4 gates</text><text x="542" y="401" class="s" >size re-check (TOCTOU)</text><text x="542" y="418" class="s" >OS Recycle Bin first</text><text x="732" y="452" text-anchor="end" class="m" fill="#ffb02e">cleanup/</text>
+<rect x="764" y="334" width="192" height="130" rx="10" fill="#17171f" stroke="#ffffff1f"/><rect x="764" y="344" width="3" height="110" rx="1.5" fill="#ffb02e"/><text x="782" y="360" class="t">Drives</text><text x="782" y="384" class="s" >sysinfo::Disks</text><text x="782" y="401" class="s" >capacity per volume</text><text x="944" y="452" text-anchor="end" class="m" fill="#ffb02e">drives/</text>
+<path d="M200 188V240" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<rect x="135.4" y="204" width="129.2" height="20" rx="10" fill="#0f0f15" stroke="#ffb02e" stroke-opacity=".5"/><text x="200" y="218" text-anchor="middle" class="m" fill="#ffb02e">invoke(start_scan)</text>
+<path d="M800 292V188" fill="none" stroke="#ffb02e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="706.6" y="230" width="186.8" height="20" rx="10" fill="#0f0f15" stroke="#ffb02e" stroke-opacity=".5"/><text x="800" y="244" text-anchor="middle" class="m" fill="#ffb02e">emit(scan_progress) / 80 ms</text>
+<path d="M200 292V334" fill="none" stroke="#ffb02e" stroke-width="1.6"  marker-end="url(#a)"/>
+<text x="500" y="262" text-anchor="middle" class="s">typed commands down · throttled events up (~12/s, UI stays at 60 FPS)</text>
+<text x="24" y="506" text-anchor="start" class="m">OS: Windows (NTFS) · macOS (APFS) · Linux (ext4)   |   Preferences are the only file written: %APPDATA%/ByteMap/config.json</text>
 </svg>

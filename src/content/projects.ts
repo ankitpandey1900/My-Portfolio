@@ -428,44 +428,6 @@ A tool that fetches any URL you give it is a perfect SSRF target, so most of the
 - **Next.js 16 + Astryx UI**: custom neutral theme, brand icons from simple-icons.
 `
   },
-  {
-    id: "bankniti",
-    slug: "bankniti",
-    title: "BankNiti",
-    tagline: "Financial utilities for India",
-    category: "Fintech Tool",
-    techStack: ['Next.js 16','Tailwind 4','Recharts'],
-    liveLink: "https://bankniti.vercel.app",
-    githubLink: "https://github.com/ankitpandey1900/bankniti",
-    accentColor: "from-emerald-400 to-teal-500",
-    content: `
-## Overview
-
-BankNiti is a financial utilities platform for India with fast IFSC, MICR and SWIFT lookups and dynamic financial calculators.
-`
-  },
-  {
-    id: "banaras-mehfil",
-    slug: "banaras-mehfil",
-    title: "Banaras Mehfil",
-    tagline: "An evening at a Banaras ghat, as a music player",
-    category: "Creative Web",
-    techStack: ['Next.js','TypeScript'],
-    liveLink: "https://banaras-mehfil.vercel.app",
-    githubLink: "https://github.com/ankitpandey1900/banaras_mehfil",
-    accentColor: "from-orange-400 to-rose-500",
-    content: `
-## Overview
-
-Banaras Mehfil is an immersive digital music experience inspired by sitting at a Banaras ghat during an evening of live music. Instead of a generic music UI, the design brings the atmosphere and warmth of the ghats into the experience.
-
-### Highlights
-
-- Glassmorphic capsule player
-- Ambient floating diyas
-- Devanagari notes
-`
-  }
 ];
 
 export function getProjectBySlug(slug: string): ProjectData | undefined {

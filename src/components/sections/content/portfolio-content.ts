@@ -246,29 +246,6 @@ export const PROJECTS: ProjectEntry[] = [
     metric: '191 detection rules · 18 categories',
     status: 'building',
   },
-  {
-    id: 'MSN-007',
-    name: 'BankNiti',
-    tagline: 'Financial utilities for India',
-    description:
-      'Fast IFSC, MICR and SWIFT lookups plus dynamic financial calculators.',
-    stack: ['Next.js 16', 'Tailwind 4', 'Recharts'],
-    href: 'https://bankniti.vercel.app',
-    github: 'https://github.com/ankitpandey1900/bankniti',
-    logo: '/assets/logos/bankniti.png',
-    status: 'live',
-  },
-  {
-    id: 'MSN-008',
-    name: 'Banaras Mehfil',
-    tagline: 'An evening at a Banaras ghat, as a music player',
-    description:
-      'Immersive music experience with a glassmorphic capsule player, floating diyas and Devanagari notes.',
-    stack: ['Next.js', 'TypeScript'],
-    href: 'https://banaras-mehfil.vercel.app',
-    github: 'https://github.com/ankitpandey1900/banaras_mehfil',
-    status: 'live',
-  },
 ];
 
 export const SERVICES: ServiceOffering[] = [
