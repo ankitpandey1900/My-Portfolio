@@ -2,9 +2,9 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Ankit Pandey',
-    short_name: 'Ankit Pandey',
-    description: 'Immersive 3D Space Exploration Game and Professional Developer Portfolio.',
+    name: 'Ankit Pandey Portfolio',
+    short_name: 'Ankit',
+    description: 'Full-stack developer portfolio featuring Ankit Pandey’s projects and experience.',
     start_url: '/',
     display: 'standalone',
     background_color: '#030305',

@@ -5,7 +5,7 @@ export function ProjectLogo({ name, logo, className = 'size-12' }: { name: strin
   return (
     <div className={`${className} shrink-0 rounded-xl border border-current/15 bg-current/5 grid place-items-center overflow-hidden`}>
       {logo ? (
-        <Image src={logo} alt={`${name} logo`} width={64} height={64} className="size-full object-contain p-1.5" />
+        <Image src={logo} alt={`${name} logo`} width={64} height={64} className="size-full object-contain p-1" />
       ) : (
         <span className="font-display font-bold text-lg opacity-70">{name[0]}</span>
       )}

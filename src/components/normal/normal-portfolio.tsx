@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { MapPin } from 'lucide-react';
+import { ArrowRight, MapPin, Quote } from 'lucide-react';
 import Link from 'next/link';
 import { getProjectBySlug } from '@/content/projects';
 import { GithubHeatmap } from '@/components/ui/github-heatmap';
@@ -8,19 +8,17 @@ import { ContactLinks } from './contact-links';
 import { ViewCounter } from './view-counter';
 import { NormalBanner } from './normal-banner';
 import { NormalShell } from './normal-shell';
+import { TechStack } from './tech-stack';
 import {
   ABOUT_CONTENT,
-  EDUCATION,
   EXPERIENCE,
   PROJECTS,
-  RESUME_PROFILE,
-  SERVICES,
-  SKILL_GROUPS,
+  PROFILE_INFO,
 } from '@/components/sections/content/portfolio-content';
 
 export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section id={title.toLowerCase()} className="border border-nfg/10 p-6 md:p-8 scroll-mt-20">
+    <section id={title.toLowerCase()} className="border border-dashed border-nfg/10 p-6 md:p-8 scroll-mt-20">
       <h2 className="font-serif text-3xl mb-5">{title}</h2>
       {children}
     </section>
@@ -43,7 +41,7 @@ export function ExperienceList() {
 
 export function ProjectList({ projects }: { projects: typeof PROJECTS }) {
   return (
-    <ul className="grid sm:grid-cols-2 gap-5">
+    <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
       {projects.map((p) => {
         const slug = p.name.toLowerCase().replace(/ /g, '-');
         const hasCase = !!getProjectBySlug(slug);
@@ -64,7 +62,7 @@ export function ProjectList({ projects }: { projects: typeof PROJECTS }) {
             )}
             <div className="p-5 flex flex-col flex-1">
               <h3 className="font-serif text-xl flex items-center gap-2">
-                <ProjectLogo name={p.name} logo={p.logo} className="size-6" />
+                <ProjectLogo name={p.name} logo={p.logo} className="size-10" />
                 {p.name}
                 {p.status && (
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-sans text-nfg/50">
@@ -98,22 +96,19 @@ const ext = { target: '_blank', rel: 'noreferrer' } as const;
 export function NormalPortfolio() {
   return (
 <NormalShell>
-        <div className="border border-nfg/10">
+        <div className="border border-dashed border-nfg/10">
           <NormalBanner />
-          <div className="p-5 md:p-8 flex items-start gap-4 md:gap-6">
-            <Image src="/assets/profile.webp" alt="Ankit Pandey" width={160} height={160} className="size-20 md:size-28 shrink-0 rounded-2xl border-4 border-nfg/15 object-cover" />
-            <div className="min-w-0 flex-1">
-              <h1 className="font-serif text-3xl md:text-5xl">{RESUME_PROFILE.name}</h1>
-              <p className="text-nfg/60 mt-1">{RESUME_PROFILE.headline}</p>
-              <p className="text-sm text-nfg/40 mt-2 inline-flex items-center gap-1.5"><MapPin className="size-3.5" strokeWidth={1.5} />{RESUME_PROFILE.location}</p>
+          <div className="flex min-h-28 items-center gap-3 p-3 sm:h-[9.5rem] sm:gap-7 sm:px-4 sm:py-0">
+            <div className="size-[6.75rem] shrink-0 overflow-hidden rounded-full sm:size-[7.5rem]">
+              <Image src="/assets/profile-avatar.webp" alt="Ankit Pandey" width={160} height={160} className="size-full rounded-full object-cover" />
             </div>
-            <ViewCounter />
+            <div className="min-w-0 flex-1">
+              <h1 className="font-serif text-[23px] leading-none sm:text-4xl">{PROFILE_INFO.name}</h1>
+              <p className="mt-1 text-xs font-semibold text-nfg/50 sm:text-lg">{PROFILE_INFO.headline}</p>
+              <p className="mt-0.5 inline-flex items-center gap-1.5 text-[9px] font-semibold text-nfg/40 sm:text-xs"><MapPin className="size-3" strokeWidth={1.5} />{PROFILE_INFO.location}</p>
+            </div>
+            <div className="self-stretch shrink-0 pt-2 sm:pr-3 sm:pt-3"><ViewCounter /></div>
           </div>
-          <ul className="grid grid-cols-2 border-t border-nfg/10 divide-x divide-nfg/10">
-            {RESUME_PROFILE.metrics.map((m) => (
-              <li key={m.label} className="px-5 md:px-8 py-4"><span className="block font-serif text-2xl tabular-nums">{m.value}</span><span className="block text-xs text-nfg/40 mt-1">{m.label}</span></li>
-            ))}
-          </ul>
         </div>
 
         <Section title="About">
@@ -127,56 +122,46 @@ export function NormalPortfolio() {
           </ul>
         </Section>
 
+        <Section title="Contact">
+          <ContactLinks />
+        </Section>
+
         <Section title="Projects">
           <ProjectList projects={PROJECTS.slice(0, 4)} />
           <Link href="/profile/projects" className="inline-block mt-4 text-sm underline">All {PROJECTS.length} projects →</Link>
         </Section>
+
+        <TechStack />
 
         <Section title="GitHub">
           <GithubHeatmap />
           <a href="https://github.com/ankitpandey1900" {...ext} className="inline-block mt-3 text-sm underline">@ankitpandey1900 →</a>
         </Section>
 
-        <Section title="Skills">
-          <dl className="space-y-2 text-sm">
-            {SKILL_GROUPS.map((g) => (
-              <div key={g.label} className="flex gap-4">
-                <dt className="w-32 shrink-0 text-nfg/40">{g.label}</dt>
-                <dd>{g.items.join(', ')}</dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
+        <section aria-label="Contact call to action" className="border-y border-dashed border-nfg/10 px-6 py-10 text-center sm:py-12">
+          <p className="mx-auto max-w-xl text-base leading-relaxed text-nfg/60 sm:text-lg">
+            Have an idea worth building? Let&apos;s make it happen.
+          </p>
+          <Link
+            href="/profile/contact"
+            className="mx-auto mt-5 inline-flex items-center gap-2 rounded-full bg-nfg px-6 py-3 text-sm font-semibold text-nbg transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-naccent"
+          >
+            Let&apos;s talk
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </section>
 
-        <Section title="Experience">
-          <ExperienceList />
-          <Link href="/profile/experience" className="inline-block mt-4 text-sm underline">Full experience →</Link>
-        </Section>
-
-        <Section title="Education">
-          <ul className="space-y-4">
-            {EDUCATION.map((e) => (
-              <li key={e.degree}>
-                <p className="text-xs text-nfg/40">{e.period}</p>
-                <h3 className="font-serif text-xl">{e.degree}</h3>
-                <p className="text-nfg/60 text-sm">{e.institution}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section title="Services">
-          <ul className="space-y-3 text-sm">
-            {SERVICES.map((s) => (
-              <li key={s.title}><b>{s.title}.</b> <span className="text-nfg/60">{s.description}</span></li>
-            ))}
-          </ul>
-          <Link href="/freelance" className="inline-block mt-4 text-sm underline">Hire me →</Link>
-        </Section>
-
-        <Section title="Contact">
-          <ContactLinks />
-        </Section>
+        <section aria-label="Personal motto" className="border-y border-dashed border-nfg/10 px-6 py-10 text-center sm:py-14">
+          <Quote className="mx-auto mb-4 size-6 fill-current text-nfg/35" aria-hidden="true" />
+          <blockquote className="mx-auto max-w-2xl text-xl font-medium italic leading-relaxed text-nfg/80 sm:text-2xl">
+            I build products. Life? Still in debugging mode.
+          </blockquote>
+          <p className="mx-auto mt-5 flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-nfg/35">
+            <span className="h-px w-8 bg-nfg/15" aria-hidden="true" />
+            Ankit Pandey
+            <span className="h-px w-8 bg-nfg/15" aria-hidden="true" />
+          </p>
+        </section>
     </NormalShell>
   );
 }

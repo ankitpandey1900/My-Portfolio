@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { Moon, Sun } from 'lucide-react';
 
 // Adds `.light` to the page root, which swaps the palette variables in globals.css.
 export function ThemeToggle() {
@@ -18,14 +19,15 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      aria-label="Toggle light and dark mode"
+      aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}
+      aria-pressed={light}
       onClick={() => {
         localStorage.setItem('normal-theme', light ? 'dark' : 'light');
         setLight(!light);
       }}
-      className="text-sm text-nfg/60 hover:text-nfg"
+      className="grid size-9 place-items-center rounded-md text-nfg/60 transition-colors duration-200 hover:bg-nfg/5 hover:text-nfg"
     >
-      {light ? '☾' : '☀'}
+      {light ? <Moon className="size-4" aria-hidden="true" /> : <Sun className="size-4" aria-hidden="true" />}
     </button>
   );
 }

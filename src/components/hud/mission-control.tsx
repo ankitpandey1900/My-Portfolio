@@ -89,9 +89,6 @@ export function MissionControl() {
                     {SECTION_REGISTRY[id].name}
                   </button>
                 ))}
-              <a href="/resume" className="mission-control__menu-item mission-control__menu-item--quiet">
-                Resume
-              </a>
             </nav>
           </>
         )}

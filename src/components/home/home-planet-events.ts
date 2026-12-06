@@ -8,7 +8,6 @@ import type { HomePlanetPhase } from './home-planet-types';
 export type HomePlanetEventName =
   | 'home:phaseChanged'
   | 'home:journeyStarted'
-  | 'home:resumeDownloaded'
   | 'home:heroMounted'
   | 'home:heroDismissed';
 

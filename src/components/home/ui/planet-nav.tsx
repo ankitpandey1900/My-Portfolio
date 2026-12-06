@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const navLinks = ['About', 'Projects', 'Skills', 'Resume', 'Freelance', 'Contact'];
+const navLinks = ['About', 'Projects', 'Skills', 'Freelance', 'Contact'];
 
 export function PlanetNav() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -67,7 +67,7 @@ export function PlanetNav() {
               {navLinks.map((item, i) => (
                 <motion.a
                   key={item}
-                  href={item === 'Resume' ? '/resume' : item === 'Freelance' ? '/freelance' : `#${item.toLowerCase()}`}
+                  href={item === 'Freelance' ? '/freelance?from=solar-system' : `#${item.toLowerCase()}`}
                   onClick={() => setIsOpen(false)}
                   className="text-4xl md:text-5xl font-display font-bold tracking-tight text-white/50 hover:text-white transition-colors relative"
                   initial={{ opacity: 0, y: 20 }}

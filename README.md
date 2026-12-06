@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>🌌 Ankit Pandey | 3D Interactive Portfolio</h1>
+  <h1>🌌 Ankit Pandey Portfolio</h1>
   <p>A cinematic, fully interactive 3D web experience built to showcase my work as a full-stack developer and software engineering student.</p>
 
   <a href="https://ankitpandey19.vercel.app"><strong>View Live Site »</strong></a>
@@ -20,7 +20,7 @@
 This isn't just a standard scrolling website. It's built to be an **experience**. 
 
 - 🪐 **Interactive 3D Solar System:** The home page features a fully navigable, WebGL-powered 3D galaxy where planets and orbits are dynamically rendered.
-- 📱 **Apple-Inspired Bento Grids:** The `/resume` and `/freelance` pages use a beautifully minimalist, ultra-clean bento box layout that feels highly premium.
+- 📱 **Apple-Inspired Bento Grids:** The `/freelance` page uses a beautifully minimalist, ultra-clean bento box layout that feels highly premium.
 - 🎛️ **Two themes:** `/` lets visitors pick **Space** (the 3D experience) or **Profile** (a clean, readable portfolio).
 - 🤖 **AI chat assistant:** a Gemini-powered chatbot that answers questions about me (rate-limited and validated).
 - ⚡ **No database:** nothing is stored server-side; pages are static and fast. 

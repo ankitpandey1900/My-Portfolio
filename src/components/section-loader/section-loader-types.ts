@@ -10,7 +10,6 @@ export type SectionId =
   | 'github'
   | 'blogs'
   | 'contact'
-  | 'resume'
   | 'freelance';
 
 export type SectionLoaderState =

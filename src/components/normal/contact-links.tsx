@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, FileText, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { CONTACT_INFO } from '@/components/sections/content/portfolio-content';
 
 // lucide dropped brand icons, so these are the official simple-icons paths.
@@ -19,28 +19,25 @@ const X =
   'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z';
 
 const ROWS = [
-  { label: 'Send a message', sub: 'Use the contact form', href: '/profile/contact', icon: <Send className="size-[18px]" strokeWidth={1.5} /> },
-  { label: 'Email', sub: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}`, icon: <Mail className="size-[18px]" strokeWidth={1.5} /> },
   { label: 'GitHub', sub: '@ankitpandey1900', href: 'https://github.com/ankitpandey1900', icon: <Brand d={GITHUB} /> },
   { label: 'LinkedIn', sub: 'Connect with me', href: CONTACT_INFO.linkedin, icon: <Brand d={LINKEDIN} /> },
-  { label: 'X', sub: 'Follow along', href: CONTACT_INFO.twitter, icon: <Brand d={X} /> },
-  { label: 'Resume', sub: 'View my resume', href: '/resume', icon: <FileText className="size-[18px]" strokeWidth={1.5} /> },
+  { label: 'Twitter', sub: 'Follow along', href: CONTACT_INFO.twitter, icon: <Brand d={X} /> },
+  { label: 'Mail', sub: CONTACT_INFO.email, href: `mailto:${CONTACT_INFO.email}`, icon: <Mail className="size-[18px]" strokeWidth={1.5} /> },
 ];
 
 export function ContactLinks() {
   return (
-    <ul className="grid sm:grid-cols-2 gap-3">
+    <ul className="grid grid-cols-4 gap-1">
       {ROWS.map((r) => {
         const external = r.href.startsWith('http');
-        const cls = 'group flex items-center gap-3 border border-nfg/10 rounded-xl p-3 hover:border-nfg/30 hover:bg-nfg/5 transition-colors';
+        const cls = 'group flex min-h-16 min-w-0 items-center justify-center gap-0 border-x border-dashed border-nfg/10 px-0 transition-colors hover:bg-nfg/[0.03] sm:gap-2 sm:px-2 md:justify-start md:gap-1 md:px-2 lg:gap-2 lg:px-3';
         const body = (
           <>
-            <span className="grid place-items-center size-10 shrink-0 rounded-lg border border-nfg/10 text-nfg/70 group-hover:text-nfg">{r.icon}</span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-medium">{r.label}</span>
-              <span className="block text-xs text-nfg/50 truncate">{r.sub}</span>
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg border-2 border-dashed border-nfg/10 bg-nfg/[0.02] text-nfg/70 transition-colors group-hover:border-nfg/25 group-hover:text-nfg sm:size-10">{r.icon}</span>
+            <span className="hidden min-w-0 items-center gap-1 text-xs font-medium md:flex lg:text-sm">
+              <span>{r.label}</span>
+              <ArrowUpRight className="size-3.5 shrink-0 -rotate-45 text-nfg/35 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-nfg" strokeWidth={1.5} />
             </span>
-            <ArrowUpRight className="size-4 text-nfg/30 group-hover:text-nfg shrink-0" strokeWidth={1.5} />
           </>
         );
         return (

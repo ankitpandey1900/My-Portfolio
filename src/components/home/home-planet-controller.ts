@@ -67,14 +67,6 @@ export const HomePlanetController = {
     }, 600);
   },
 
-  /**
-   * Called when user clicks "Download Resume".
-   * Emits telemetry event only — does not alter state.
-   */
-  downloadResume: () => {
-    HomePlanetEvents.emit('home:resumeDownloaded');
-  },
-
   /** Hard reset back to idle (used on unmount / error recovery). */
   reset: () => {
     useHomePlanetStore.getState().reset();

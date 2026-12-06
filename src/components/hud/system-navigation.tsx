@@ -324,11 +324,8 @@ export function SystemNavigation() {
                 )}
 
                 <footer className="command-deck__footer">
-                  <a href="/resume" className="command-deck__footer-link">
-                    Resume
-                  </a>
                   <span className="command-deck__footer-hint type-label">
-                    Interactive solar portfolio
+                    Ankit Pandey Portfolio
                   </span>
                 </footer>
               </motion.div>

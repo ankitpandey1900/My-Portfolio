@@ -70,14 +70,6 @@ export const HOME_PLANET_CONFIG: HomePlanetConfig = {
     icon: 'Rocket',
   },
 
-  secondaryCTA: {
-    label: 'View resume',
-    href: '/resume',
-    external: true,
-    variant: 'secondary',
-    icon: 'Download',
-  },
-
   phaseDurations: {
     initializing: 380,
     intro: 880,

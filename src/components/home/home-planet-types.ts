@@ -99,7 +99,6 @@ export interface HomePlanetConfig {
   planetMarkers: HeroPlanetMarker[];
   factSnippet: HeroFactSnippet;
   primaryCTA: HeroCTA;
-  secondaryCTA: HeroCTA;
   optionalCTA?: HeroCTA;
   /** Animation phase durations in milliseconds. */
   phaseDurations: {

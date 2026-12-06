@@ -40,17 +40,10 @@ export interface ServiceOffering {
   deliverables: string[];
 }
 
-export interface ResumeProfile {
+export interface ProfileInfo {
   name: string;
   headline: string;
   location: string;
-  summary: string;
-  availability: string;
-  metrics: Array<{
-    label: string;
-    value: string;
-  }>;
-  focusAreas: string[];
 }
 
 export const SECTION_META: Record<SectionId, SectionMeta> = {
@@ -120,12 +113,6 @@ export const SECTION_META: Record<SectionId, SectionMeta> = {
     title: 'Open channel',
     subtitle: 'Reach out for collaborations, opportunities, or interesting builds.',
   },
-  resume: {
-    id: 'resume',
-    eyebrow: 'Resume',
-    title: 'Full dossier',
-    subtitle: 'Download or view the complete professional summary.',
-  },
   freelance: {
     id: 'freelance',
     eyebrow: 'Freelance',
@@ -147,26 +134,11 @@ export const ABOUT_CONTENT = {
   focus: 'Full stack · System design · AI integration · TypeScript · Supabase · Next.js',
 };
 
-export const RESUME_PROFILE: ResumeProfile = {
+export const PROFILE_INFO: ProfileInfo = {
   name: 'Ankit Pandey',
   headline:
     'Full-stack developer building product systems, immersive web interfaces, and AI-assisted workflows.',
   location: 'Pune, India',
-  summary:
-    'Software engineering student and product-focused developer with shipped projects across productivity, finance, network tooling, and cinematic 3D web experiences. Strongest in TypeScript, Next.js, React, Supabase, and practical product architecture.',
-  availability:
-    'Open to internships, full-stack roles, freelance builds, and high-signal collaborations.',
-  metrics: [
-    { label: 'Product Hours', value: '1500+' },
-    { label: 'Live Projects', value: '8+' },
-  ],
-  focusAreas: [
-    'Full-stack product engineering',
-    'Cinematic UI and interaction design',
-    'Realtime dashboards and analytics',
-    'AI-assisted workflows',
-    'Database-backed SaaS architecture',
-  ],
 };
 
 export const PROJECTS: ProjectEntry[] = [
@@ -182,33 +154,6 @@ export const PROJECTS: ProjectEntry[] = [
     logo: '/assets/logos/alltracker.svg',
     preview: '/assets/previews/alltracker.jpg',
     metric: '500+ hours of development',
-    status: 'live',
-  },
-  {
-    id: 'MSN-002',
-    name: 'Tallymate',
-    tagline: 'Personal finance command center',
-    description:
-      'Track expenses, income, debts, budgets, and split bills with friends — all money management in one place.',
-    stack: ['Next.js', 'TypeScript', 'Prisma', 'Better Auth', 'shadcn/ui'],
-    href: 'https://tallymate.alltracker.online/',
-    github: 'https://github.com/ankitpandey1900/tallymate',
-    logo: '/assets/logos/tallymate.png',
-    preview: '/assets/previews/tallymate.jpg',
-    metric: 'Budgets, debts and bill splitting',
-    status: 'live',
-  },
-  {
-    id: 'MSN-003',
-    name: 'IPWala',
-    tagline: 'DNS & network toolkit',
-    description:
-      'Modern DNS and network analysis toolkit with a terminal-first interface — built for developers who live in the command line.',
-    stack: ['Next.js', 'TypeScript', 'Tailwind', 'shadcn/ui'],
-    href: 'https://ipwala.vercel.app/',
-    github: 'https://github.com/ankitpandey1900/ipwala',
-    logo: '/assets/logos/ipwala.png',
-    preview: '/assets/previews/ipwala.jpg',
     status: 'live',
   },
   {
@@ -251,6 +196,33 @@ export const PROJECTS: ProjectEntry[] = [
     preview: '/assets/previews/stacklens.jpg',
     metric: '191 detection rules · 18 categories',
     status: 'building',
+  },
+  {
+    id: 'MSN-003',
+    name: 'IPWala',
+    tagline: 'DNS & network toolkit',
+    description:
+      'Modern DNS and network analysis toolkit with a terminal-first interface — built for developers who live in the command line.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind', 'shadcn/ui'],
+    href: 'https://ipwala.vercel.app/',
+    github: 'https://github.com/ankitpandey1900/ipwala',
+    logo: '/assets/logos/ipwala.png',
+    preview: '/assets/previews/ipwala.jpg',
+    status: 'live',
+  },
+  {
+    id: 'MSN-002',
+    name: 'Tallymate',
+    tagline: 'Personal finance command center',
+    description:
+      'Track expenses, income, debts, budgets, and split bills with friends — all money management in one place.',
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'Better Auth', 'shadcn/ui'],
+    href: 'https://tallymate.alltracker.online/',
+    github: 'https://github.com/ankitpandey1900/tallymate',
+    logo: '/assets/logos/tallymate.png',
+    preview: '/assets/previews/tallymate.jpg',
+    metric: 'Budgets, debts and bill splitting',
+    status: 'live',
   },
 ];
 
@@ -304,13 +276,6 @@ export const EXPERIENCE: TimelineEntry[] = [
     description:
       'Building client websites with responsive UI, deployment, and ongoing maintenance.',
     highlights: ['Client delivery', 'Responsive design', 'Production deployment'],
-  },
-  {
-    period: 'Oct 2024 — Dec 2024',
-    role: 'Student Ambassador',
-    company: 'BLACKBOX.AI',
-    description: 'Representing AI developer tools on campus and in the community.',
-    highlights: ['Community outreach', 'Developer advocacy', 'Product demos'],
   },
 ];
 

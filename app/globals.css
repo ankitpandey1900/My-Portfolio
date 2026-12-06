@@ -2505,131 +2505,6 @@ body {
     background: transparent;
   }
 
-  .resume-dossier {
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-  }
-
-  .resume-dossier__intro {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .resume-dossier__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .resume-dossier__metrics {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-
-  .resume-dossier__metric,
-  .resume-dossier__panel {
-    border: 1px solid rgba(238, 230, 215, 0.09);
-    background: rgba(255, 255, 255, 0.025);
-  }
-
-  .resume-dossier__metric {
-    padding: 0.85rem;
-  }
-
-  .resume-dossier__metric strong {
-    display: block;
-    color: rgba(243, 236, 226, 0.96);
-    font-family: var(--font-display);
-    font-size: clamp(1.1rem, 2.6vw, 1.6rem);
-    line-height: 1;
-  }
-
-  .resume-dossier__metric span,
-  .resume-dossier__eyebrow {
-    color: rgba(238, 230, 215, 0.46);
-    font-family: var(--font-jetbrains-mono), monospace;
-    font-size: 0.58rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .resume-dossier__grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-  }
-
-  .resume-dossier__panel {
-    padding: 1rem;
-  }
-
-  .resume-dossier__panel h3 {
-    margin: 0.35rem 0 0.5rem;
-    color: rgba(243, 236, 226, 0.95);
-    font-size: 1rem;
-  }
-
-  .resume-dossier__panel p,
-  .resume-dossier__panel li {
-    color: rgba(238, 230, 215, 0.66);
-    font-size: 0.86rem;
-    line-height: 1.55;
-  }
-
-  .resume-dossier__panel ul {
-    margin: 0.75rem 0 0;
-    padding-left: 1rem;
-  }
-
-  .resume-dossier__panel--wide {
-    display: grid;
-    gap: 0.8rem;
-  }
-
-  .resume-dossier__projects {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.7rem;
-  }
-
-  .resume-dossier__projects article {
-    display: grid;
-    gap: 0.25rem;
-    padding: 0.75rem;
-    background: rgba(0, 0, 0, 0.18);
-    border: 1px solid rgba(238, 230, 215, 0.06);
-  }
-
-  .resume-dossier__projects strong {
-    color: rgba(243, 236, 226, 0.95);
-    font-size: 0.88rem;
-  }
-
-  .resume-dossier__projects span {
-    color: rgba(238, 230, 215, 0.52);
-    font-size: 0.72rem;
-    line-height: 1.45;
-  }
-
-  .resume-dossier__skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .resume-dossier__skills span {
-    padding: 0.38rem 0.55rem;
-    border: 1px solid rgba(238, 230, 215, 0.09);
-    color: rgba(238, 230, 215, 0.7);
-    font-family: var(--font-jetbrains-mono), monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
   .section-note {
     margin: 0;
     padding: 0.85rem 0 0.85rem 1rem;
@@ -3606,306 +3481,6 @@ body {
   }
 }
 
-.resume-page {
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at top left, rgba(216, 162, 74, 0.08), transparent 32rem),
-    radial-gradient(circle at bottom right, rgba(58, 90, 120, 0.12), transparent 34rem), #040506;
-  color: #f0e9dc;
-  padding: clamp(2rem, 5vw, 4rem);
-}
-
-.resume-page__content {
-  max-width: 64rem;
-  margin: 0 auto;
-  font-family: var(--font-inter), system-ui, sans-serif;
-  line-height: 1.7;
-}
-
-.resume-page__hero,
-.resume-page__summary,
-.resume-page__metrics,
-.resume-page__section-heading,
-.resume-page__block-heading,
-.resume-page__project-links,
-.resume-page__contact,
-.resume-page__hero-actions {
-  display: flex;
-}
-
-.resume-page__hero {
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(238, 230, 215, 0.1);
-}
-
-.resume-page__eyebrow {
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: #d8a24a;
-}
-
-.resume-page h1 {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(2.4rem, 7vw, 5rem);
-  line-height: 0.95;
-  margin: 0.5rem 0;
-}
-
-.resume-page__subtitle {
-  max-width: 44rem;
-  color: rgba(238, 230, 215, 0.68);
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  margin: 0;
-}
-
-.resume-page__hero-actions,
-.resume-page__contact,
-.resume-page__project-links {
-  flex-wrap: wrap;
-  gap: 0.8rem;
-}
-
-.resume-page__hero-actions {
-  justify-content: flex-end;
-  min-width: 11rem;
-}
-
-.resume-page__hero-actions a,
-.resume-page__contact a,
-.resume-page__project-links a,
-.resume-page__availability a {
-  color: #d8a24a;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.resume-page__hero-actions a:hover,
-.resume-page__contact a:hover,
-.resume-page__project-links a:hover,
-.resume-page__availability a:hover {
-  color: #f0e9dc;
-}
-
-.resume-page__summary {
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 52rem;
-  margin: 2rem 0;
-}
-
-.resume-page__summary p {
-  margin: 0;
-  color: rgba(238, 230, 215, 0.78);
-  font-size: 1.03rem;
-}
-
-.resume-page__contact {
-  align-items: center;
-}
-
-.resume-page__contact span {
-  color: rgba(238, 230, 215, 0.5);
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.resume-page__metrics {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
-  margin: 2rem 0 2.5rem;
-}
-
-.resume-page__metrics div,
-.resume-page__project,
-.resume-page__availability {
-  border: 1px solid rgba(238, 230, 215, 0.09);
-  background: rgba(255, 255, 255, 0.025);
-}
-
-.resume-page__metrics div {
-  padding: 1rem;
-}
-
-.resume-page__metrics strong {
-  display: block;
-  color: #fff;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1.3rem, 3vw, 2rem);
-  line-height: 1;
-}
-
-.resume-page__metrics span {
-  display: block;
-  margin-top: 0.4rem;
-  color: rgba(238, 230, 215, 0.5);
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.resume-page__section-heading {
-  align-items: baseline;
-  gap: 0.75rem;
-  margin-top: 2.3rem;
-}
-
-.resume-page h2 {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  margin: 0 0 1rem;
-  color: #d8a24a;
-}
-
-.resume-page__block {
-  margin-bottom: 1.25rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(238, 230, 215, 0.08);
-}
-
-.resume-page__block-heading {
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.resume-page__block h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1.05rem;
-}
-
-.resume-page__block-heading span {
-  color: rgba(238, 230, 215, 0.5);
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.resume-page__meta {
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(238, 230, 215, 0.45);
-  margin: 0 0 0.5rem;
-}
-
-.resume-page p,
-.resume-page li {
-  color: rgba(238, 230, 215, 0.68);
-}
-
-.resume-page ul {
-  margin: 0.75rem 0 0;
-  padding-left: 1.1rem;
-}
-
-.resume-page__project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
-}
-
-.resume-page__project {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  padding: 1rem;
-}
-
-.resume-page__project h3 {
-  margin: 0;
-}
-
-.resume-page__project p {
-  margin: 0;
-}
-
-.resume-page__stack {
-  color: rgba(238, 230, 215, 0.52) !important;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.resume-page__skills strong {
-  display: block;
-  margin-bottom: 0.25rem;
-}
-
-.resume-page__skills {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.resume-page__two-column {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-}
-
-.resume-page__availability {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-top: 2.5rem;
-  padding: 1rem;
-}
-
-.resume-page__availability p {
-  margin: 0;
-}
-
-@media (max-width: 760px) {
-
-  .resume-dossier__metrics,
-  .resume-page__metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .resume-dossier__grid,
-  .resume-dossier__projects,
-  .resume-page__project-grid,
-  .resume-page__skills,
-  .resume-page__two-column {
-    grid-template-columns: 1fr;
-  }
-
-  .resume-page {
-    padding: 1.25rem;
-  }
-
-  .resume-page__hero,
-  .resume-page__availability,
-  .resume-page__block-heading {
-    flex-direction: column;
-  }
-
-  .resume-page__hero-actions {
-    justify-content: flex-start;
-  }
-
-  .resume-page__block-heading {
-    align-items: flex-start;
-  }
-}
-
 @keyframes meteor {
   0% {
     transform: rotate(-45deg) translateX(0);
@@ -3977,5 +3552,46 @@ body {
   content: none !important;
 }
 /* Profile theme: dark by default, `.light` swaps the palette. */
-.normal-root { --n-bg: #0b0b0b; --n-fg: #e8e8e8; --n-accent: #34d399; }
+.normal-root {
+  --n-bg: #0b0b0b;
+  --n-fg: #e8e8e8;
+  --n-accent: #34d399;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
 .normal-root.light { --n-bg: #fafaf9; --n-fg: #1c1917; --n-accent: #047857; }
+.normal-root .font-serif { font-family: var(--font-instrument-serif), Georgia, serif; }
+:where(.normal-root, .normal-root *) {
+  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+}
+
+/* Chatbot theme: dark by default, follows the Profile page's light toggle. */
+.chat-theme {
+  --c-bg: #0c0c0e;
+  --c-surface: rgb(255 255 255 / 0.05);
+  --c-border: rgb(255 255 255 / 0.1);
+  --c-fg: #f4f4f5;
+  --c-muted: rgb(244 244 245 / 0.5);
+  --c-accent: #34d399;
+  --c-solid: #f4f4f5;
+  --c-on-solid: #0c0c0e;
+  --c-shadow: rgb(0 0 0 / 0.6);
+}
+body:has(#normal-root.light) .chat-theme {
+  --c-bg: #ffffff;
+  --c-surface: rgb(0 0 0 / 0.04);
+  --c-border: rgb(0 0 0 / 0.1);
+  --c-fg: #1c1917;
+  --c-muted: rgb(28 25 23 / 0.55);
+  --c-accent: #047857;
+  --c-solid: #1c1917;
+  --c-on-solid: #fafaf9;
+  --c-shadow: rgb(0 0 0 / 0.18);
+}
+.chat-md > :first-child { margin-top: 0; }
+.chat-md > :last-child { margin-bottom: 0; }
+.chat-md p, .chat-md ul, .chat-md ol { margin: 0.5em 0; }
+.chat-md ul { list-style: disc; padding-left: 1.2em; }
+.chat-md ol { list-style: decimal; padding-left: 1.2em; }
+.chat-md a { text-decoration: underline; }
+.chat-md code { font-size: 0.85em; padding: 0.1em 0.35em; border-radius: 4px; background: var(--c-surface); }
+.chat-md strong { font-weight: 600; }

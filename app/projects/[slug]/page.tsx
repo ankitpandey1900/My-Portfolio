@@ -5,7 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Metadata } from 'next';
-import { HeroStarfield } from '@/components/home/ui/hero-starfield';
+import { NormalShell } from '@/components/normal/normal-shell';
 
 const IconGitHub = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -43,168 +43,139 @@ export default async function ProjectPage({ params }: Props) {
   }
 
   return (
-    <main className="min-h-screen bg-black text-[#EDEDED] font-sans overflow-x-hidden relative selection:bg-white/30">
-      {/* Space Environment */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <HeroStarfield showMeteors={false} />
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black" />
-        <div className="absolute w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.15] mix-blend-overlay" />
-        {/* Subtle accent glow */}
-        <div className={`absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[50vh] bg-gradient-to-b ${project.accentColor} opacity-[0.05] blur-[120px] rounded-full mix-blend-screen`} />
-      </div>
+    <NormalShell>
+      <Link
+        href="/profile"
+        className="group inline-flex items-center gap-2 text-sm text-nfg/55 transition-colors hover:text-nfg"
+      >
+        <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+        Back to Portfolio
+      </Link>
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-20 md:py-32">
-        {/* Top Navigation */}
-        <Link 
-          href="/"
-          className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors text-xs font-mono uppercase tracking-widest mb-16 md:mb-24 group"
-        >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Back to Portfolio
-        </Link>
+      <header className="border border-dashed border-nfg/10 p-6 md:p-8">
+        <span className="inline-block border border-dashed border-nfg/15 px-3 py-1 text-xs uppercase tracking-[0.16em] text-nfg/50">
+          {project.category}
+        </span>
+        <h1 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+          {project.title}
+        </h1>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-nfg/65 sm:text-xl">
+          {project.tagline}
+        </p>
 
-        {/* Hero Section */}
-        <header className="mb-20 md:mb-32">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="text-[10px] md:text-xs font-mono uppercase tracking-[0.2em] text-white/40 border border-white/10 px-3 py-1 rounded-full">
-              {project.category}
-            </span>
-          </div>
-          <h1 className="text-5xl md:text-7xl font-display font-extrabold tracking-[-0.02em] leading-[1.1] mb-6">
-            {project.title}
-          </h1>
-          <p className="text-xl md:text-2xl text-white/60 font-light max-w-2xl leading-relaxed mb-10">
-            {project.tagline}
-          </p>
-
-          <div className="flex flex-wrap gap-4">
-            {project.liveLink && (
-              <a 
-                href={project.liveLink}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-full font-sans font-bold text-sm hover:scale-105 transition-transform"
-              >
-                Visit Site <ExternalLink className="w-4 h-4" />
-              </a>
-            )}
-            {project.githubLink && (
-              <a 
-                href={project.githubLink}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-white/5 text-white border border-white/10 px-6 py-3 rounded-full font-sans font-medium text-sm hover:bg-white/10 transition-colors"
-              >
-                <IconGitHub className="w-4 h-4" /> Source Code
-              </a>
-            )}
-          </div>
-        </header>
-
-        {/* Content Sections */}
-        <article className="mt-16 prose prose-invert prose-lg max-w-none prose-headings:font-display prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl prose-h2:mt-16 prose-p:text-white/70 prose-p:font-light prose-p:leading-relaxed prose-a:text-white prose-a:underline-offset-4 hover:prose-a:text-white/80 prose-strong:text-white prose-ul:text-white/70 prose-ol:text-white/70 prose-li:marker:text-white/40 prose-img:rounded-3xl prose-img:border prose-img:border-white/10 prose-hr:border-white/10">
-          
-          {/* Tech Stack */}
-          <div className="not-prose mb-16">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-white/40 mb-6">Technologies Used</h2>
-            <div className="flex flex-wrap gap-2">
-              {project.techStack.map((tech) => (
-                <span 
-                  key={tech}
-                  className="text-xs md:text-sm text-white/70 bg-white/5 border border-white/10 px-4 py-2 rounded-lg"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Content */}
-          {project.isUnderConstruction ? (
-            <div className="not-prose my-24 p-12 md:p-20 rounded-[2.5rem] bg-white/[0.02] border border-white/[0.05] flex flex-col items-center justify-center text-center relative overflow-hidden group">
-              <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay pointer-events-none" />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-emerald-500/10 blur-[80px] rounded-full pointer-events-none group-hover:bg-emerald-500/20 transition-colors duration-700" />
-              
-              <div className="relative z-10 flex flex-col items-center">
-                <span className="relative flex h-3 w-3 mb-8">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-                </span>
-                
-                <h3 className="text-3xl md:text-5xl font-display font-bold text-white mb-6 tracking-tight">
-                  Under Construction
-                </h3>
-                <p className="text-white/50 text-lg md:text-xl font-light max-w-lg leading-relaxed">
-                  I&apos;m currently writing the full case study for this project. Check back soon for the complete technical deep dive and architecture breakdown!
-                </p>
-              </div>
-            </div>
-          ) : (
-            <ReactMarkdown 
-              remarkPlugins={[remarkGfm]}
-              components={{
-                code({ inline, className, children, ...props }: React.HTMLAttributes<HTMLElement> & { inline?: boolean }) {
-                  return inline ? (
-                    <code className="bg-white/5 text-emerald-400 px-2 py-1 rounded-md font-mono text-sm border border-emerald-500/20 mx-0.5 whitespace-nowrap" {...props}>
-                      {children}
-                    </code>
-                  ) : (
-                    <code className={className} {...props}>
-                      {children}
-                    </code>
-                  )
-                },
-                table({children}) {
-                  return (
-                    <div className="overflow-x-auto my-12 border border-white/10 rounded-2xl bg-white/[0.02] backdrop-blur-sm">
-                      <table className="w-full text-left border-collapse m-0">
-                        {children}
-                      </table>
-                    </div>
-                  )
-                },
-                th({children}) {
-                  return <th className="border-b border-white/10 px-6 py-5 text-xs tracking-widest uppercase font-mono text-white/40 bg-white/5">{children}</th>
-                },
-                td({children}) {
-                  return <td className="border-b border-white/5 px-6 py-5 align-middle text-white/80">{children}</td>
-                },
-                img({src, alt}) {
-                  return (
-                    <span className="my-16 relative rounded-3xl overflow-hidden border border-white/10 group cursor-pointer block">
-                      <span className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none flex items-center justify-center">
-                         <span className="bg-black/50 backdrop-blur-md text-white text-xs px-4 py-2 rounded-full font-mono uppercase tracking-widest border border-white/20">Zoom/Expand Image</span>
-                      </span>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={src} alt={alt} className="w-full h-auto !m-0 transition-transform duration-700 group-hover:scale-[1.02] block" />
-                    </span>
-                  )
-                },
-                blockquote({children}) {
-                  return (
-                    <blockquote className="border-l-2 border-emerald-500/50 pl-6 my-10 italic text-white/70 bg-gradient-to-r from-emerald-500/10 to-transparent py-4 rounded-r-2xl text-xl font-light">
-                      {children}
-                    </blockquote>
-                  )
-                }
-              }}
+        <div className="mt-6 flex flex-wrap gap-3">
+          {project.liveLink && (
+            <a
+              href={project.liveLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-nfg px-5 py-3 text-sm font-semibold text-nbg transition-transform hover:scale-[1.03]"
             >
-              {project.content}
-            </ReactMarkdown>
+              Visit Site <ExternalLink className="size-4" />
+            </a>
           )}
+          {project.githubLink && (
+            <a
+              href={project.githubLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-dashed border-nfg/20 px-5 py-3 text-sm font-medium text-nfg/70 transition-colors hover:bg-nfg/[0.04] hover:text-nfg"
+            >
+              <IconGitHub className="size-4" /> Source Code
+            </a>
+          )}
+        </div>
+      </header>
 
-        </article>
-        
-        {/* Footer */}
-        <footer className="mt-32 pt-16 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
-          <p className="text-white/40 text-sm">
-            © {new Date().getFullYear()} Ankit Pandey.
-          </p>
-          <Link href="/" className="text-white/60 hover:text-white font-mono uppercase tracking-widest text-xs transition-colors">
-            Return to Home
-          </Link>
-        </footer>
-      </div>
-    </main>
+      {/* Content Sections */}
+      <article className="prose prose-lg max-w-none text-nfg/80 prose-headings:font-serif prose-headings:font-normal prose-headings:text-nfg prose-h1:text-4xl prose-h2:mt-12 prose-h2:text-3xl prose-h3:text-2xl prose-p:leading-relaxed prose-p:text-nfg/70 prose-a:text-naccent prose-a:underline-offset-4 hover:prose-a:opacity-80 prose-strong:text-nfg prose-ul:text-nfg/70 prose-ol:text-nfg/70 prose-li:marker:text-nfg/40 prose-img:rounded-xl prose-img:border prose-img:border-dashed prose-img:border-nfg/10 prose-hr:border-nfg/10 prose-pre:overflow-x-auto prose-pre:border prose-pre:border-dashed prose-pre:border-nfg/10 prose-pre:bg-nfg/[0.04] prose-pre:text-nfg/80 prose-pre:rounded-none prose-code:break-words">
+        <div className="not-prose mb-10 border border-dashed border-nfg/10 p-6 md:p-8">
+          <h2 className="mb-5 font-serif text-2xl">Technologies Used</h2>
+          <div className="flex flex-wrap gap-2">
+            {project.techStack.map((tech) => (
+              <span
+                key={tech}
+                className="border border-dashed border-nfg/15 px-3 py-1.5 text-xs text-nfg/70 sm:text-sm"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {project.isUnderConstruction ? (
+          <div className="not-prose my-10 flex flex-col items-center justify-center border border-dashed border-nfg/10 px-6 py-12 text-center sm:py-16">
+            <span className="relative mb-6 flex size-3">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-naccent opacity-50" />
+              <span className="relative inline-flex size-3 rounded-full bg-naccent" />
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl">Under Construction</h2>
+            <p className="mt-4 max-w-lg leading-relaxed text-nfg/60">
+              I&apos;m currently writing the full case study for this project. Check back soon for the complete technical deep dive and architecture breakdown!
+            </p>
+          </div>
+        ) : (
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              code({ inline, className, children, ...props }: React.HTMLAttributes<HTMLElement> & { inline?: boolean }) {
+                return inline ? (
+                  <code className="mx-0.5 whitespace-normal break-words border border-naccent/20 bg-nfg/[0.04] px-1.5 py-0.5 font-mono text-sm text-naccent" {...props}>
+                    {children}
+                  </code>
+                ) : (
+                  <code className={`${className ?? ''} text-nfg/80`} {...props}>
+                    {children}
+                  </code>
+                );
+              },
+              table({ children }) {
+                return (
+                  <div className="my-8 overflow-x-auto border border-dashed border-nfg/15 bg-nfg/[0.02]">
+                    <table className="m-0 w-full border-collapse text-left">
+                      {children}
+                    </table>
+                  </div>
+                );
+              },
+              th({ children }) {
+                return <th className="border-b border-dashed border-nfg/15 bg-nfg/[0.03] px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-nfg/55">{children}</th>;
+              },
+              td({ children }) {
+                return <td className="border-b border-nfg/10 px-4 py-3 align-top text-nfg/75">{children}</td>;
+              },
+              img({ src, alt }) {
+                return (
+                  <span className="group relative my-10 block overflow-hidden border border-dashed border-nfg/15">
+                    <span className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-nbg/0 opacity-0 transition-opacity group-hover:bg-nbg/30 group-hover:opacity-100">
+                      <span className="border border-dashed border-nfg/20 bg-nbg/90 px-4 py-2 text-xs uppercase tracking-wider text-nfg">
+                        Zoom/Expand Image
+                      </span>
+                    </span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt={alt} className="my-0 block h-auto w-full transition-transform duration-500 group-hover:scale-[1.01]" />
+                  </span>
+                );
+              },
+              blockquote({ children }) {
+                return (
+                  <blockquote className="my-8 border-l-2 border-naccent/60 bg-naccent/[0.05] py-3 pl-5 text-lg italic text-nfg/70">
+                    {children}
+                  </blockquote>
+                );
+              },
+            }}
+          >
+            {project.content}
+          </ReactMarkdown>
+        )}
+      </article>
+
+      <footer className="flex justify-end border-t border-dashed border-nfg/10 pt-5">
+        <Link href="/profile" className="text-sm text-nfg/55 transition-colors hover:text-nfg">
+          Return to Portfolio →
+        </Link>
+      </footer>
+    </NormalShell>
   );
 }

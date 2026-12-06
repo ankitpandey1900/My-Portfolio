@@ -16,7 +16,6 @@ export const SECTION_REGISTRY: Record<SectionId, { id: SectionId; name: string }
   github: { id: 'github', name: 'GitHub' },
   blogs: { id: 'blogs', name: 'Blogs' },
   contact: { id: 'contact', name: 'Contact' },
-  resume: { id: 'resume', name: 'Resume' },
   freelance: { id: 'freelance', name: 'Freelance' },
 };
 
