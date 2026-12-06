@@ -2,10 +2,10 @@ import Link from 'next/link';
 import { ThemeToggle } from './theme-toggle';
 
 const NAV = [
-  { label: 'Home', href: '/normal' },
-  { label: 'Projects', href: '/normal/projects' },
-  { label: 'Experience', href: '/normal/experience' },
-  { label: 'Contact', href: '/normal#contact' },
+  { label: 'Home', href: '/profile' },
+  { label: 'Projects', href: '/profile/projects' },
+  { label: 'Experience', href: '/profile/experience' },
+  { label: 'Contact', href: '/profile#contact' },
 ];
 
 export function NormalShell({ children }: { children: React.ReactNode }) {
@@ -13,7 +13,7 @@ export function NormalShell({ children }: { children: React.ReactNode }) {
     <div id="normal-root" className="normal-root min-h-screen bg-nbg text-nfg font-sans">
       <header className="sticky top-0 z-40 bg-nbg/90 backdrop-blur border-b border-nfg/10">
         <nav className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
-          <Link href="/normal" className="font-serif text-xl">Ankit</Link>
+          <Link href="/profile" className="font-serif text-xl">Ankit</Link>
           <ul className="flex gap-4 md:gap-6 text-sm text-nfg/60">
             {NAV.map((n) => (
               <li key={n.label}>

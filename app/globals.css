@@ -3976,6 +3976,6 @@ body {
 .prose code::after {
   content: none !important;
 }
-/* Normal theme: dark by default, `.light` swaps the palette. */
+/* Profile theme: dark by default, `.light` swaps the palette. */
 .normal-root { --n-bg: #0b0b0b; --n-fg: #e8e8e8; --n-accent: #34d399; }
 .normal-root.light { --n-bg: #fafaf9; --n-fg: #1c1917; --n-accent: #047857; }

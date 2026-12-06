@@ -112,7 +112,7 @@ export function NormalPortfolio() {
 
         <Section title="Projects">
           <ProjectList projects={PROJECTS.slice(0, 4)} />
-          <Link href="/normal/projects" className="inline-block mt-4 text-sm underline">All {PROJECTS.length} projects →</Link>
+          <Link href="/profile/projects" className="inline-block mt-4 text-sm underline">All {PROJECTS.length} projects →</Link>
         </Section>
 
         <Section title="GitHub">
@@ -133,7 +133,7 @@ export function NormalPortfolio() {
 
         <Section title="Experience">
           <ExperienceList />
-          <Link href="/normal/experience" className="inline-block mt-4 text-sm underline">Full experience →</Link>
+          <Link href="/profile/experience" className="inline-block mt-4 text-sm underline">Full experience →</Link>
         </Section>
 
         <Section title="Education">

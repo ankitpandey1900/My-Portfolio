@@ -6,9 +6,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '',
     '/space',
-    '/normal',
-    '/normal/projects',
-    '/normal/experience',
+    '/profile',
+    '/profile/projects',
+    '/profile/experience',
     '/solar-system',
     '/resume',
     '/freelance',
