@@ -28,6 +28,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Textures and logos never change in place; let browsers and CDNs keep them for a year.
+        source: '/:dir(textures|assets)/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         source: '/(.*)',
         headers: [
           {

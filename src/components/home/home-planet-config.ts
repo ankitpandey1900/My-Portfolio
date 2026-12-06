@@ -25,12 +25,12 @@ export const HOME_PLANET_CONFIG: HomePlanetConfig = {
 
   stats: [
     {
-      value: '6+',
+      value: '8+',
       label: 'Projects shipped',
       description: 'AllTracker, this portfolio, and production-facing apps',
     },
     {
-      value: '800+',
+      value: '1500+',
       label: 'Hours building',
       description: 'Deep work on AllTracker and full-stack systems',
     },

@@ -55,7 +55,7 @@ export function SupernovaRemnant() {
     };
   }, [coreMaterial, haloMaterial, ringMaterial]);
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     const pulse = 0.85 + Math.sin(state.clock.elapsedTime * 0.55) * 0.15;
 
     if (coreRef.current) {
@@ -65,7 +65,7 @@ export function SupernovaRemnant() {
       haloRef.current.scale.setScalar(1.05 + Math.sin(state.clock.elapsedTime * 0.35) * 0.08);
     }
     if (ringRef.current) {
-      ringRef.current.rotation.z += 0.0015;
+      ringRef.current.rotation.z += 0.09 * delta;
       ringRef.current.rotation.x = 0.65;
     }
   });

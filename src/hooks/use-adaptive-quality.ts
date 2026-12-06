@@ -42,9 +42,17 @@ export function useAdaptiveQuality() {
       const config = TIER_CONFIGS[tier];
       setQualityTier(tier);
       setPostProcessing(config.postProcessing);
-      setDpr(config.dpr);
+      setDpr(Math.min(config.dpr, window.devicePixelRatio || 1)); // never render above the screen's pixel ratio
       setQuality(tier === 'low' || tier === 'medium' ? 'low' : 'high');
     };
+
+    // Phones and low-core machines start one tier lower instead of stuttering first.
+    const weakDevice =
+      window.matchMedia('(pointer: coarse)').matches || (navigator.hardwareConcurrency ?? 8) <= 4;
+    if (weakDevice) {
+      currentTierIndex.current = 2;
+      applyTier(2);
+    }
 
     const handleDegraded = () => {
       // Step down one tier

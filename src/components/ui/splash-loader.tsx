@@ -44,8 +44,8 @@ export function SplashLoader() {
 
   React.useEffect(() => {
     if (progress >= 100) {
-      // Ensure the loader stays visible for at least 2.5s total
-      const minDisplayTime = 2500;
+      // Ensure the loader stays visible for at least 1.5s total
+      const minDisplayTime = 1500;
       const elapsed = performance.now() - mountTime.current;
       const remaining = Math.max(0, minDisplayTime - elapsed);
       const timeout = setTimeout(() => setIsLoading(false), remaining + 400);

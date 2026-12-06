@@ -48,7 +48,7 @@ export function CanvasProvider({ children }: CanvasProviderProps) {
           camera={{
             fov: 34,
             near: 0.1,
-            far: 1000,
+            far: 2500,
             position: [0, 15, 30],
           }}
           gl={{

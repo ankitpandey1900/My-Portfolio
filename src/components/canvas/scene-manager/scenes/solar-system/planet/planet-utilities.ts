@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { calculateCircularPosition } from '../orbit/orbit-math';
 import type { OrbitConfig } from '../orbit/orbit-types';
 import type { PlanetManifestEntry } from './planet-manifest';
+import { PlanetRegistry } from './planet-registry';
 
 /** Legacy scale — planet-generator now distributes start angles evenly. */
 export const ORBIT_START_ANGLE_SCALE = 0.45;
@@ -67,7 +68,7 @@ export function resolvePlanetWorldPosition(
     entry.orbitRadius,
     entry.orbitSpeed,
     elapsedSeconds,
-    resolveOrbitStartAngle(entry.order),
+    resolveOrbitStartAngle(entry.order, PlanetRegistry.getAll().length || 8), // same total the renderer uses
     entry.order % 4 === 0,
     resolveOrbitInclination(entry.order),
     direction as 1 | -1,

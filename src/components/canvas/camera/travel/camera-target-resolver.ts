@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { DEFAULT_SOLAR_CONFIG } from '../../scene-manager/scenes/solar-system/solar-system-config';
+import { useSolarSystemSimulation } from '../../scene-manager/scenes/solar-system/solar-system-store';
 import { PlanetRegistry } from '../../scene-manager/scenes/solar-system/planet/planet-registry';
 import { resolvePlanetWorldPosition } from '../../scene-manager/scenes/solar-system/planet/planet-utilities';
 
@@ -22,6 +23,19 @@ export class CameraTargetResolver {
     }
 
     return resolvePlanetWorldPosition(entry, elapsedSeconds, timeScale, orbitMultiplier);
+  }
+
+  /**
+   * Where the planet actually is in the scene right now (falls back to the predicted position).
+   * The orbit renderer owns the real position, so tracking it avoids any drift from the math above.
+   */
+  static resolveLivePosition(scene: THREE.Scene, planetId: string): THREE.Vector3 {
+    const node = scene.getObjectByName(`orbit-controlled-orbit-${planetId}`);
+    if (node) return node.getWorldPosition(new THREE.Vector3());
+    return CameraTargetResolver.resolvePlanetPosition(
+      planetId,
+      useSolarSystemSimulation.getState().accumulatedTime
+    );
   }
 
   /**

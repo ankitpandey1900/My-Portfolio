@@ -10,6 +10,9 @@ import { HOME_PLANET_CONFIG } from '../home-planet-config';
 import { HeroStarfield } from './hero-starfield';
 import { PlanetNav } from './planet-nav';
 import { TechDust } from './tech-dust';
+import { GithubHeatmap } from '@/components/ui/github-heatmap';
+import { ProjectLogo } from '@/components/ui/project-logo';
+import { PROJECTS } from '@/components/sections/content/portfolio-content';
 import { FloatingDock } from '@/components/ui/floating-dock';
 
 const IconX = ({ className }: { className?: string }) => (
@@ -135,11 +138,11 @@ function ContactFormBlock() {
               />
             </svg>
           </div>
-          <h3 className="text-xl font-display font-bold text-white mb-2">Transmission Received</h3>
+          <h3 className="text-xl font-display font-bold text-white mb-2">Message sent</h3>
           <p className="text-white/50 text-sm font-sans">I&apos;ll get back to you shortly.</p>
           <button
             onClick={() => setStatus('idle')}
-            className="mt-6 text-xs font-sans font-semibold text-white/40 hover:text-white uppercase tracking-widest transition-colors"
+            className="mt-6 text-xs font-sans font-semibold text-white/40 hover:text-white transition-colors"
           >
             Send another →
           </button>
@@ -148,7 +151,7 @@ function ContactFormBlock() {
         <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="flex flex-col gap-3">
-              <label className="text-[10px] font-sans font-bold text-white/40 uppercase tracking-widest pl-1">
+              <label className="text-[11px] font-sans font-bold text-white/40 pl-1">
                 Name
               </label>
               <input
@@ -162,7 +165,7 @@ function ContactFormBlock() {
               />
             </div>
             <div className="flex flex-col gap-3">
-              <label className="text-[10px] font-sans font-bold text-white/40 uppercase tracking-widest pl-1">
+              <label className="text-[11px] font-sans font-bold text-white/40 pl-1">
                 Email
               </label>
               <input
@@ -176,7 +179,7 @@ function ContactFormBlock() {
             </div>
           </div>
           <div className="flex flex-col gap-3">
-            <label className="text-[10px] font-sans font-bold text-white/40 uppercase tracking-widest pl-1">
+            <label className="text-[11px] font-sans font-bold text-white/40 pl-1">
               Project Details
             </label>
             <textarea
@@ -192,9 +195,9 @@ function ContactFormBlock() {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="mt-2 w-full py-4 rounded-2xl bg-white text-black font-sans font-bold uppercase tracking-widest text-xs hover:bg-white/90 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+            className="mt-2 w-full py-4 rounded-2xl bg-white text-black font-sans font-bold text-xs hover:bg-white/90 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
           >
-            {status === 'loading' ? 'Sending…' : 'Send Transmission'}
+            {status === 'loading' ? 'Sending…' : 'Send message'}
           </button>
           {status === 'error' && (
             <p className="text-center text-xs font-sans text-red-400/80">
@@ -550,8 +553,8 @@ export function HomeHero() {
             {/* Mobile Top Bar */}
             <div className="flex md:hidden items-center justify-between w-full">
               <div className="flex flex-col">
-                <span className="text-white font-sans font-bold text-[15px]">Namaste 🙏</span>
-                <span className="text-white/50 font-sans text-[10px] mt-0.5 tracking-wide">Building scalable systems & web apps.</span>
+                <span className="text-white font-sans font-bold text-[15px]">Namaste</span>
+                <span className="text-white/50 font-sans text-[11px] mt-0.5 ">Building scalable systems & web apps.</span>
               </div>
               <div>
                 <PlanetNav />
@@ -559,12 +562,12 @@ export function HomeHero() {
             </div>
 
             {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center justify-center flex-wrap gap-5 lg:gap-8 w-auto">
+            <nav className="hidden md:flex items-center justify-center gap-4 lg:gap-8 w-auto">
               {['About', 'Projects', 'Skills', 'Resume', 'Freelance', 'Contact'].map((item, i) => (
                 <motion.a
                   key={item}
                   href={item === 'Resume' ? '/resume' : item === 'Freelance' ? '/freelance' : `#${item.toLowerCase()}`}
-                  className="text-xs font-sans font-semibold uppercase tracking-widest text-white/50 hover:text-white transition-colors cursor-pointer"
+                  className="text-xs font-sans font-semibold text-white/50 hover:text-white transition-colors cursor-pointer"
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4 + i * 0.08, duration: 0.6, ease }}
@@ -582,7 +585,7 @@ export function HomeHero() {
             <div className="flex flex-col mb-10 md:mb-12 relative z-10 items-center md:items-start w-full">
               <div className="overflow-hidden w-full max-w-full flex justify-center md:justify-start">
                 <motion.h1
-                  className="text-[clamp(3rem,13.5vw,9rem)] font-display font-extrabold text-white leading-[0.85] tracking-[-0.04em] whitespace-nowrap"
+                  className="text-[clamp(2.5rem,10.5vw,7.5rem)] font-display font-extrabold text-white leading-[0.85] tracking-[-0.04em] whitespace-nowrap"
                   initial={{ y: '100%' }}
                   animate={{ y: 0 }}
                   transition={{ delay: 0.3, duration: 1.2, ease }}
@@ -592,7 +595,7 @@ export function HomeHero() {
               </div>
               <div className="overflow-hidden mt-2 md:mt-4 w-full max-w-full flex justify-center md:justify-start">
                 <motion.h1
-                  className="text-[clamp(3rem,13.5vw,9rem)] font-display font-extrabold text-white leading-[0.85] tracking-[-0.04em] text-transparent bg-clip-text bg-gradient-to-br from-white to-white/60 whitespace-nowrap"
+                  className="text-[clamp(2.5rem,10.5vw,7.5rem)] font-display font-extrabold text-white leading-[0.85] tracking-[-0.04em] whitespace-nowrap"
                   initial={{ y: '100%' }}
                   animate={{ y: 0 }}
                   transition={{ delay: 0.5, duration: 1.2, ease }}
@@ -633,7 +636,7 @@ export function HomeHero() {
                   <span className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-sans font-light text-white tracking-tighter leading-none mb-2 md:mb-3">
                     {stat.value}
                   </span>
-                  <span className="text-[8px] sm:text-[9px] md:text-[11px] font-sans font-semibold uppercase tracking-[0.15em] text-white/50 leading-relaxed text-center md:text-left max-w-[80px] md:max-w-none md:whitespace-nowrap">
+                  <span className="text-[8px] sm:text-[11px] md:text-[11px] font-sans font-semibold text-white/50 leading-relaxed text-center md:text-left max-w-[80px] md:max-w-none md:whitespace-nowrap">
                     {stat.label}
                   </span>
                 </motion.div>
@@ -702,7 +705,7 @@ export function HomeHero() {
             >
               <div className="flex items-center gap-4 mb-2">
                 <div className="h-px bg-white/20 w-8" />
-                <span className="text-[9px] font-mono tracking-[0.2em] uppercase text-white/70">Scroll to Explore</span>
+                <span className="text-[11px] font-mono text-white/70">Scroll to Explore</span>
                 <div className="h-px bg-white/20 w-8" />
               </div>
               <svg className="w-5 h-5 text-white/50 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -720,7 +723,7 @@ export function HomeHero() {
           <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16">
             <div className="md:col-span-5">
               <Reveal delay={0}>
-                <p className="text-[11px] md:text-xs font-sans font-semibold tracking-widest uppercase text-white/50 mb-6">
+                <p className="text-[11px] md:text-xs font-sans font-semibold text-white/50 mb-6">
                   01 — About
                 </p>
               </Reveal>
@@ -741,23 +744,22 @@ export function HomeHero() {
                 <div className="flex flex-wrap items-center gap-4 mt-2">
                   <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.1] transition-colors cursor-default">
                     <span className="relative flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
                     </span>
-                    <span className="text-[11px] font-sans font-semibold text-white/60 tracking-wide uppercase">
-                      Available for Hire
-                    </span>
-                  </div>
-
-                  <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.1] transition-colors cursor-default">
-                    <span className="text-[11px] font-sans font-semibold text-white/60 tracking-wide uppercase">
-                      📍 India
+                    <span className="text-[11px] font-sans font-semibold text-white/60 ">
+                      Available for hire
                     </span>
                   </div>
 
                   <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.1] transition-colors cursor-default">
-                    <span className="text-[11px] font-sans font-semibold text-white/60 tracking-wide uppercase">
-                      ⚡ {identity.currentFocus}
+                    <span className="text-[11px] font-sans font-semibold text-white/60 ">
+                      India
+                    </span>
+                  </div>
+
+                  <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/[0.02] border border-white/[0.05] hover:border-white/[0.1] transition-colors cursor-default">
+                    <span className="text-[11px] font-sans font-semibold text-white/60 ">
+                      {identity.currentFocus}
                     </span>
                   </div>
                 </div>
@@ -782,13 +784,13 @@ export function HomeHero() {
                 <div className="flex flex-col gap-4">
                   <div className="flex items-center gap-4">
                     <div className="h-px w-8 bg-white/20 shrink-0"></div>
-                    <span className="text-white/70 text-base md:text-lg font-light tracking-wide">
+                    <span className="text-white/70 text-base md:text-lg font-light ">
                       Delivered 5+ global freelance projects
                     </span>
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="h-px w-8 bg-white/20 shrink-0"></div>
-                    <span className="text-white/70 text-base md:text-lg font-light tracking-wide">
+                    <span className="text-white/70 text-base md:text-lg font-light ">
                       Built 2 complete full-stack SaaS systems from the ground up
                     </span>
                   </div>
@@ -797,7 +799,7 @@ export function HomeHero() {
             </div>
 
             <Reveal delay={0.3} className="relative z-10 shrink-0 w-full md:w-auto">
-              <div className="flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white text-black text-xs font-sans font-bold tracking-widest uppercase group-hover:scale-105 transition-transform w-full md:w-auto shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+              <div className="flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white text-black text-xs font-sans font-bold group-hover:scale-105 transition-transform w-full md:w-auto shadow-[0_0_40px_rgba(255,255,255,0.2)]">
                 Start a Project
               </div>
             </Reveal>
@@ -812,7 +814,7 @@ export function HomeHero() {
           <div className="max-w-7xl mx-auto">
             <Reveal>
               <div className="flex items-center justify-between mb-16">
-                <p className="text-[11px] md:text-xs font-sans font-semibold tracking-widest uppercase text-white/50">
+                <p className="text-[11px] md:text-xs font-sans font-semibold text-white/50">
                   02 — Selected Work
                 </p>
                 <div className="hidden md:flex gap-2">
@@ -834,7 +836,7 @@ export function HomeHero() {
                   <div className="flex justify-between items-start sm:items-center mb-8 gap-4">
                     <div className="relative w-16 h-16 md:w-20 md:h-20 shrink-0 rounded-2xl bg-white/[0.02] border border-white/[0.05] flex items-center justify-center overflow-hidden">
                       <Image
-                        src="/assets/logos/alltracker.jpg"
+                        src="/assets/logos/alltracker.svg"
                         alt="AllTracker Logo"
                         width={80}
                         height={80}
@@ -858,7 +860,7 @@ export function HomeHero() {
                         className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/[0.05] text-white/30 hover:text-white hover:bg-white/[0.1] transition-all backdrop-blur-sm"
                         title="Visit Live Site"
                       >
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest hidden sm:block">
+                        <span className="text-[11px] font-mono font-bold hidden sm:block">
                           Visit Site
                         </span>
                         <ExternalLink className="w-4 h-4" />
@@ -867,7 +869,7 @@ export function HomeHero() {
                   </div>
 
                   <div className="flex flex-col flex-1 justify-end relative z-10 pointer-events-none">
-                    <span className="text-[10px] md:text-xs font-mono uppercase tracking-[0.2em] text-blue-400/80 mb-2">
+                    <span className="text-[11px] md:text-xs font-mono text-blue-400/80 mb-2">
                       Productivity & study control system
                     </span>
                     <h3 className="text-2xl md:text-4xl font-display font-bold text-white/90 tracking-tight mb-3 group-hover:text-white transition-colors pointer-events-auto w-fit">
@@ -892,11 +894,11 @@ export function HomeHero() {
                         'CSS',
                         'AI API',
                         'Vercel',
-                        'Beter-Auth',
+                        'Better Auth',
                       ].map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10px] md:text-xs text-white/40 font-mono uppercase tracking-wide bg-white/[0.03] border border-white/[0.05] px-3 py-1.5 rounded-md"
+                          className="text-[11px] md:text-xs text-white/40 font-mono bg-white/[0.03] border border-white/[0.05] px-3 py-1.5 rounded-md"
                         >
                           {tag}
                         </span>
@@ -942,7 +944,7 @@ export function HomeHero() {
                     </div>
                   </div>
                   <div className="flex flex-col flex-1 relative z-10 pointer-events-none">
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40 mb-2 line-clamp-1">
+                    <span className="text-[11px] font-mono text-white/40 mb-2 line-clamp-1">
                       Personal finance center
                     </span>
                     <h3 className="text-xl md:text-2xl font-display font-bold text-white/90 tracking-tight mb-3 group-hover:text-white transition-colors pointer-events-auto w-fit">
@@ -970,7 +972,7 @@ export function HomeHero() {
                       ].map((tag) => (
                         <span
                           key={tag}
-                          className="text-[9px] text-white/30 font-mono uppercase tracking-wide bg-white/[0.03] border border-white/[0.05] px-2 py-1 rounded"
+                          className="text-[11px] text-white/30 font-mono bg-white/[0.03] border border-white/[0.05] px-2 py-1 rounded"
                         >
                           {tag}
                         </span>
@@ -1017,7 +1019,7 @@ export function HomeHero() {
                     </div>
                   </div>
                   <div className="flex flex-col flex-1 relative z-10 pointer-events-none">
-                    <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40 mb-2 line-clamp-1">
+                    <span className="text-[11px] font-mono text-white/40 mb-2 line-clamp-1">
                       DNS & network toolkit
                     </span>
                     <h3 className="text-xl md:text-2xl font-display font-bold text-white/90 tracking-tight mb-3 group-hover:text-white transition-colors pointer-events-auto w-fit">
@@ -1035,7 +1037,7 @@ export function HomeHero() {
                       {['Next.js', 'TS', 'Tailwind'].map((tag) => (
                         <span
                           key={tag}
-                          className="text-[9px] text-white/30 font-mono uppercase tracking-wide bg-white/[0.03] border border-white/[0.05] px-2 py-1 rounded"
+                          className="text-[11px] text-white/30 font-mono bg-white/[0.03] border border-white/[0.05] px-2 py-1 rounded"
                         >
                           {tag}
                         </span>
@@ -1046,6 +1048,32 @@ export function HomeHero() {
               </Reveal>
 
               {/* View More / Archive Card (Wide Bento) */}
+            </div>
+
+            {/* More projects (from content file) */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mt-6 md:mt-8">
+              {PROJECTS.slice(3).map((p) => (
+                <a
+                  key={p.id}
+                  href={p.href ?? p.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex flex-col p-6 md:p-8 rounded-3xl bg-white/[0.01] border border-white/[0.04] hover:border-white/[0.12] transition-colors"
+                >
+                  <ProjectLogo name={p.name} logo={p.logo} className="size-14 mb-6" />
+                  <span className="text-[11px] font-mono text-white/40 mb-2">{p.tagline}</span>
+                  <h3 className="text-xl md:text-2xl font-display font-bold text-white/90 mb-3">{p.name}</h3>
+                  <p className="text-xs md:text-sm text-white/50 font-light leading-relaxed mb-6 flex-1">{p.description}</p>
+                  <div className="flex gap-1.5 flex-wrap">
+                    {p.stack.map((t) => (
+                      <span key={t} className="text-[11px] text-white/30 font-mono bg-white/[0.03] border border-white/[0.05] px-2 py-1 rounded">{t}</span>
+                    ))}
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-6 md:mt-8">
               <Reveal delay={0.2} className="md:col-span-2 h-full">
                 <motion.a
                   href="https://github.com/ankitpandey1900?tab=repositories"
@@ -1061,23 +1089,27 @@ export function HomeHero() {
                   </div>
 
                   <div className="flex flex-col relative z-10 flex-1">
-                    <span className="text-[10px] md:text-xs font-mono uppercase tracking-[0.2em] text-white/40 mb-2 block">
+                    <span className="text-[11px] md:text-xs font-mono text-white/40 mb-2 block">
                       Open Source & Scripts
                     </span>
                     <h3 className="text-2xl md:text-4xl font-display font-bold text-white/90 tracking-tight mb-3 group-hover:text-white transition-colors">
                       Explore the Archive
                     </h3>
                     <p className="text-sm md:text-base text-white/50 font-light leading-relaxed max-w-lg mb-6 sm:mb-8 mx-auto sm:mx-0">
-                      View all 10+ projects, UI experiments, and open-source contributions over on my GitHub profile.
+                      View all 20+ repositories, UI experiments, and open-source contributions over on my GitHub profile.
                     </p>
 
-                    <div className="flex items-center gap-3 sm:gap-4 justify-center sm:justify-start text-xs font-mono font-bold uppercase tracking-widest text-white/50 group-hover:text-white transition-colors mt-auto">
+                    <div className="flex items-center gap-3 sm:gap-4 justify-center sm:justify-start text-xs font-mono font-bold text-white/50 group-hover:text-white transition-colors mt-auto">
                       <div className="hidden sm:block h-px w-8 bg-white/20 group-hover:w-12 group-hover:bg-white/50 transition-all duration-500" />
                       View on GitHub <ExternalLink className="w-4 h-4" />
                     </div>
                   </div>
                 </motion.a>
               </Reveal>
+            </div>
+            <div className="mt-10 md:mt-14 p-6 md:p-8 rounded-3xl border border-white/[0.06] bg-white/[0.01]">
+              <p className="text-[11px] font-mono text-white/40 mb-4">GitHub activity</p>
+              <GithubHeatmap />
             </div>
           </div>
         </section>
@@ -1090,7 +1122,7 @@ export function HomeHero() {
           <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
             <div className="md:col-span-4">
               <Reveal>
-                <p className="text-[11px] md:text-xs font-sans font-semibold tracking-widest uppercase text-white/50 mb-4">
+                <p className="text-[11px] md:text-xs font-sans font-semibold text-white/50 mb-4">
                   03 — Core Systems
                 </p>
               </Reveal>
@@ -1107,7 +1139,7 @@ export function HomeHero() {
                 <Reveal delay={0.1} className="lg:col-span-2">
                   <div className="h-full p-6 md:p-8 rounded-3xl bg-gradient-to-br from-blue-500/[0.03] to-transparent backdrop-blur-md border border-white/[0.08] hover:border-blue-500/[0.2] transition-colors duration-500 overflow-hidden relative">
                     <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-blue-500/10 blur-[50px] rounded-full pointer-events-none" />
-                    <h3 className="text-sm font-sans font-bold text-white tracking-wide mb-8 flex items-center gap-3">
+                    <h3 className="text-sm font-sans font-bold text-white mb-8 flex items-center gap-3">
                       <span className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.8)]" />
                       Frontend Architecture
                     </h3>
@@ -1126,7 +1158,7 @@ export function HomeHero() {
                               <tech.Icon />
                             </div>
                           </div>
-                          <span className="text-[11px] md:text-xs font-sans font-semibold tracking-wide text-white/50 group-hover/tech:text-white transition-colors truncate">
+                          <span className="text-[11px] md:text-xs font-sans font-semibold text-white/50 group-hover/tech:text-white transition-colors truncate">
                             {tech.name}
                           </span>
                         </div>
@@ -1139,7 +1171,7 @@ export function HomeHero() {
                 <Reveal delay={0.2} className="lg:col-span-1 lg:row-span-2">
                   <div className="h-full p-6 md:p-8 rounded-3xl bg-gradient-to-br from-emerald-500/[0.03] to-transparent backdrop-blur-md border border-white/[0.08] hover:border-emerald-500/[0.2] transition-colors duration-500 overflow-hidden relative flex flex-col">
                     <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-emerald-500/10 blur-[50px] rounded-full pointer-events-none" />
-                    <h3 className="text-sm font-sans font-bold text-white tracking-wide mb-8 flex items-center gap-3">
+                    <h3 className="text-sm font-sans font-bold text-white mb-8 flex items-center gap-3">
                       <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.8)]" />
                       Backend Systems
                     </h3>
@@ -1157,7 +1189,7 @@ export function HomeHero() {
                               <tech.Icon />
                             </div>
                           </div>
-                          <span className="text-xs md:text-sm font-sans font-semibold tracking-wide text-white/50 group-hover/tech:text-white transition-colors">
+                          <span className="text-xs md:text-sm font-sans font-semibold text-white/50 group-hover/tech:text-white transition-colors">
                             {tech.name}
                           </span>
                         </div>
@@ -1170,7 +1202,7 @@ export function HomeHero() {
                 <Reveal delay={0.3} className="lg:col-span-1">
                   <div className="h-full p-6 md:p-8 rounded-3xl bg-gradient-to-br from-amber-500/[0.03] to-transparent backdrop-blur-md border border-white/[0.08] hover:border-amber-500/[0.2] transition-colors duration-500 overflow-hidden relative">
                     <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-amber-500/10 blur-[50px] rounded-full pointer-events-none" />
-                    <h3 className="text-sm font-sans font-bold text-white tracking-wide mb-8 flex items-center gap-3">
+                    <h3 className="text-sm font-sans font-bold text-white mb-8 flex items-center gap-3">
                       <span className="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.8)]" />
                       Creative & State
                     </h3>
@@ -1186,7 +1218,7 @@ export function HomeHero() {
                               <tech.Icon />
                             </div>
                           </div>
-                          <span className="text-[11px] md:text-xs font-sans font-semibold tracking-wide text-white/50 group-hover/tech:text-white transition-colors">
+                          <span className="text-[11px] md:text-xs font-sans font-semibold text-white/50 group-hover/tech:text-white transition-colors">
                             {tech.name}
                           </span>
                         </div>
@@ -1199,7 +1231,7 @@ export function HomeHero() {
                 <Reveal delay={0.4} className="lg:col-span-1">
                   <div className="h-full p-6 md:p-8 rounded-3xl bg-gradient-to-br from-violet-500/[0.03] to-transparent backdrop-blur-md border border-white/[0.08] hover:border-violet-500/[0.2] transition-colors duration-500 overflow-hidden relative">
                     <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-violet-500/10 blur-[50px] rounded-full pointer-events-none" />
-                    <h3 className="text-sm font-sans font-bold text-white tracking-wide mb-8 flex items-center gap-3">
+                    <h3 className="text-sm font-sans font-bold text-white mb-8 flex items-center gap-3">
                       <span className="w-2 h-2 rounded-full bg-violet-500 shadow-[0_0_12px_rgba(139,92,246,0.8)]" />
                       DevOps
                     </h3>
@@ -1214,7 +1246,7 @@ export function HomeHero() {
                               <tech.Icon />
                             </div>
                           </div>
-                          <span className="text-[11px] md:text-xs font-sans font-semibold tracking-wide text-white/50 group-hover/tech:text-white transition-colors">
+                          <span className="text-[11px] md:text-xs font-sans font-semibold text-white/50 group-hover/tech:text-white transition-colors">
                             {tech.name}
                           </span>
                         </div>
@@ -1230,10 +1262,10 @@ export function HomeHero() {
                   <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white/[0.05] to-transparent pointer-events-none" />
                   <div className="flex items-center gap-4 mb-4 sm:mb-0 relative z-10">
                     <div className="w-12 h-12 rounded-full bg-white/[0.05] border border-white/[0.1] flex items-center justify-center shrink-0 shadow-inner">
-                      <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white" />
                     </div>
                     <div>
-                      <span className="block text-[10px] md:text-xs font-mono uppercase tracking-[0.2em] text-white/40 mb-1">
+                      <span className="block text-[11px] md:text-xs font-mono text-white/40 mb-1">
                         Daily Drivers
                       </span>
                       <span className="block text-sm md:text-base font-display font-bold text-white/90">
@@ -1245,7 +1277,7 @@ export function HomeHero() {
                     {['Codex', 'Cursor IDE', 'Antigravity'].map((tool) => (
                       <span
                         key={tool}
-                        className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs font-sans text-white/70 font-semibold tracking-wide hover:bg-white/[0.1] hover:text-white hover:border-white/[0.2] transition-all cursor-default shadow-sm"
+                        className="px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs font-sans text-white/70 font-semibold hover:bg-white/[0.1] hover:text-white hover:border-white/[0.2] transition-all cursor-default shadow-sm"
                       >
                         {tool}
                       </span>
@@ -1266,15 +1298,15 @@ export function HomeHero() {
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
               <Reveal>
-                <p className="text-[11px] md:text-xs font-sans font-semibold tracking-widest uppercase text-white/50 mb-6">
+                <p className="text-[11px] md:text-xs font-sans font-semibold text-white/50 mb-6">
                   04 — Collaborate
                 </p>
               </Reveal>
               <Reveal delay={0.1}>
                 <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold text-white tracking-tight mb-6 leading-[1.1]">
-                  Let&apos;s build
+                  Have a product
                   <br />
-                  the future.
+                  to build?
                 </h2>
               </Reveal>
               <Reveal delay={0.2}>
@@ -1293,7 +1325,7 @@ export function HomeHero() {
                     <div className="w-12 h-12 rounded-full bg-white/[0.03] border border-white/[0.05] flex items-center justify-center group-hover:bg-white/[0.1] group-hover:scale-110 transition-all">
                       <Mail className="w-5 h-5" />
                     </div>
-                    <span className="font-sans text-sm tracking-wide font-medium">
+                    <span className="font-sans text-sm font-medium">
                       ankit1pandey11@gmail.com
                     </span>
                   </a>
@@ -1320,7 +1352,7 @@ export function HomeHero() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <span className="text-[11px] font-sans font-bold uppercase tracking-widest text-white/50">
+              <span className="text-[11px] font-sans font-bold text-white/50">
                 Ankit Pandey
               </span>
             </motion.div>
@@ -1346,7 +1378,7 @@ export function HomeHero() {
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <span className="text-[10px] font-sans font-medium tracking-wide text-white/30">
+              <span className="text-[11px] font-sans font-medium text-white/30">
                 &copy; {new Date().getFullYear()} All rights reserved.
               </span>
             </motion.div>

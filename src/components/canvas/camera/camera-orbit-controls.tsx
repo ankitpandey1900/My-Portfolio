@@ -9,10 +9,8 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { useHomePlanetStore } from '@/components/home/home-planet-state';
 import { useNavigationStore } from '@/components/navigation/navigation-store';
 import { PlanetRegistry } from '@/components/canvas/scene-manager/scenes/solar-system/planet/planet-registry';
-import { DEFAULT_SOLAR_CONFIG } from '@/components/canvas/scene-manager/scenes/solar-system/solar-system-config';
 import { CameraTargetResolver } from './travel/camera-target-resolver';
 import { useCameraTravelStore } from './travel/camera-travel-state';
-import { useSolarSystemSimulation } from '../scene-manager/scenes/solar-system/solar-system-store';
 
 /**
  * Manual orbit controls — full 360° when exploring a focused planet.
@@ -36,7 +34,7 @@ export function CameraOrbitControls() {
   const minDistance = exploringPlanet
     ? Math.max((focusedPlanet?.radius ?? 1) * 1.65, 2.5)
     : 6;
-  const maxDistance = exploringPlanet ? Math.max((focusedPlanet?.cameraDistance ?? 8) * 1.4, 18) : 600;
+  const maxDistance = exploringPlanet ? Math.max((focusedPlanet?.cameraDistance ?? 8) * 1.4, 18) : 800;
 
   const previousPlanetPosRef = React.useRef(new THREE.Vector3());
 
@@ -48,13 +46,7 @@ export function CameraOrbitControls() {
     }
 
     if (exploringPlanet && currentPlanetId) {
-      const simState = useSolarSystemSimulation.getState();
-      const planetPos = CameraTargetResolver.resolvePlanetPosition(
-        currentPlanetId,
-        simState.accumulatedTime,
-        DEFAULT_SOLAR_CONFIG.timeScale,
-        DEFAULT_SOLAR_CONFIG.orbitSpeedMultiplier
-      );
+      const planetPos = CameraTargetResolver.resolveLivePosition(state.scene, currentPlanetId);
       
       // If we already have a previous position, calculate how much the planet moved
       if (previousPlanetPosRef.current.lengthSq() > 0) {

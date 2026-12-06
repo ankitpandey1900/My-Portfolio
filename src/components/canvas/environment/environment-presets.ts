@@ -22,7 +22,7 @@ export const ENVIRONMENT_PRESETS: Record<EnvironmentPresetId, EnvironmentPresetC
       saturation: 0.92, // Slightly more vibrant
     },
     fog: {
-      enabled: true,
+      enabled: false, // fog blacked out the wide system overview
       color: '#040506',
       near: 160,
       far: 900,
@@ -49,7 +49,7 @@ export const ENVIRONMENT_PRESETS: Record<EnvironmentPresetId, EnvironmentPresetC
       saturation: 0.9,
     },
     fog: {
-      enabled: true,
+      enabled: false, // fog blacked out the wide system overview
       color: '#07080a',
       near: 120,
       far: 760,
@@ -76,7 +76,7 @@ export const ENVIRONMENT_PRESETS: Record<EnvironmentPresetId, EnvironmentPresetC
       saturation: 0.92,
     },
     fog: {
-      enabled: true,
+      enabled: false, // fog blacked out the wide system overview
       color: '#050403',
       near: 110,
       far: 900,

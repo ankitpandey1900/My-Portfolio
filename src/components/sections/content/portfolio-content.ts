@@ -23,6 +23,8 @@ export interface ProjectEntry {
   stack: string[];
   href?: string;
   github?: string;
+  logo?: string;
+  metric?: string;
   status?: 'live' | 'building' | 'archived';
 }
 
@@ -154,8 +156,8 @@ export const RESUME_PROFILE: ResumeProfile = {
   availability:
     'Open to internships, full-stack roles, freelance builds, and high-signal collaborations.',
   metrics: [
-    { label: 'Product Hours', value: '800+' },
-    { label: 'Live Projects', value: '6' },
+    { label: 'Product Hours', value: '1500+' },
+    { label: 'Live Projects', value: '8+' },
     { label: 'Primary Stack', value: 'TS/Next' },
     { label: 'Timeline', value: '2024-2028' },
   ],
@@ -178,6 +180,8 @@ export const PROJECTS: ProjectEntry[] = [
     stack: ['TypeScript', 'Supabase', 'Vite', 'Real-time'],
     href: 'https://www.alltracker.online/',
     github: 'https://github.com/ankitpandey1900/AllTracker',
+    logo: '/assets/logos/alltracker.svg',
+    metric: '500+ hours of development',
     status: 'live',
   },
   {
@@ -189,6 +193,8 @@ export const PROJECTS: ProjectEntry[] = [
     stack: ['Next.js', 'TypeScript', 'Prisma', 'Better Auth', 'shadcn/ui'],
     href: 'https://tallymate.alltracker.online/',
     github: 'https://github.com/ankitpandey1900/tallymate',
+    logo: '/assets/logos/tallymate.png',
+    metric: 'Budgets, debts and bill splitting',
     status: 'live',
   },
   {
@@ -200,6 +206,67 @@ export const PROJECTS: ProjectEntry[] = [
     stack: ['Next.js', 'TypeScript', 'Tailwind', 'shadcn/ui'],
     href: 'https://ipwala.vercel.app/',
     github: 'https://github.com/ankitpandey1900/ipwala',
+    logo: '/assets/logos/ipwala.png',
+    status: 'live',
+  },
+  {
+    id: 'MSN-004',
+    name: 'ByteMap',
+    tagline: 'Desktop disk space visualizer',
+    description:
+      'Fast, private, 100% offline disk analyzer for Windows and macOS. Interactive treemap, native-speed scanning, zero database and zero telemetry.',
+    stack: ['Tauri 2', 'Rust', 'React', 'Tailwind'],
+    href: 'https://bytemap.alltracker.online/',
+    github: 'https://github.com/ankitpandey1900/ByteMap',
+    logo: '/assets/logos/bytemap.webp',
+    metric: 'Latest release v1.0.14 · Windows & macOS',
+    status: 'live',
+  },
+  {
+    id: 'MSN-005',
+    name: 'BuildBuddy',
+    tagline: 'Know a codebase before you change it',
+    description:
+      'Offline desktop tool that scans a local repo into files, symbols, call graphs, API routes, database tables and static findings, stored in local SQLite.',
+    stack: ['Rust', 'Tauri 2', 'React', 'SQLite'],
+    href: 'https://buildbuddy-website.vercel.app/',
+    github: 'https://github.com/ankitpandey1900/BuildBuddy',
+    logo: '/assets/logos/buildbuddy.png',
+    metric: 'Latest release v1.0.4 · Windows, macOS & Linux',
+    status: 'live',
+  },
+  {
+    id: 'MSN-006',
+    name: 'StackLens',
+    tagline: 'Website technology detector',
+    description:
+      'Paste any public URL and see the technologies behind it. 191 fingerprint rules across 18 categories, with versions and evidence. Stateless, no database.',
+    stack: ['Next.js', 'TypeScript', 'Playwright', 'Cheerio'],
+    github: 'https://github.com/ankitpandey1900/StackLens',
+    metric: '191 detection rules · 18 categories',
+    status: 'building',
+  },
+  {
+    id: 'MSN-007',
+    name: 'BankNiti',
+    tagline: 'Financial utilities for India',
+    description:
+      'Fast IFSC, MICR and SWIFT lookups plus dynamic financial calculators.',
+    stack: ['Next.js 16', 'Tailwind 4', 'Recharts'],
+    href: 'https://bankniti.vercel.app',
+    github: 'https://github.com/ankitpandey1900/bankniti',
+    logo: '/assets/logos/bankniti.png',
+    status: 'live',
+  },
+  {
+    id: 'MSN-008',
+    name: 'Banaras Mehfil',
+    tagline: 'An evening at a Banaras ghat, as a music player',
+    description:
+      'Immersive music experience with a glassmorphic capsule player, floating diyas and Devanagari notes.',
+    stack: ['Next.js', 'TypeScript'],
+    href: 'https://banaras-mehfil.vercel.app',
+    github: 'https://github.com/ankitpandey1900/banaras_mehfil',
     status: 'live',
   },
 ];

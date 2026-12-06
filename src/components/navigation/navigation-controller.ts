@@ -64,7 +64,7 @@ export const NavigationController = {
   explorePlanet: (planetId: string) => {
     NavigationController.selectPlanet(planetId, {
       durationMs: 1800,
-      cameraDistanceScale: 0.58,
+      cameraDistanceScale: 1.5,
       openSection: false,
     });
   },

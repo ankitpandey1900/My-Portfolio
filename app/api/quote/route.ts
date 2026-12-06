@@ -1,9 +1,14 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { allowRequest } from '@/lib/rate-limit';
 import { quoteSchema } from '@/lib/validation/schemas';
 
 export async function POST(request: Request) {
   try {
+    if (!allowRequest(request, 'quote', 3, 15 * 60 * 1000)) {
+      return NextResponse.json({ error: 'Too many requests. Please try again later.' }, { status: 429 });
+    }
+
     const body = await request.json();
     const parsed = quoteSchema.safeParse(body);
 
@@ -23,7 +28,7 @@ export async function POST(request: Request) {
         to: recipient,
         replyTo: email,
         subject: `New Project Quote from ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\n\nServices Requested: ${services.join(', ')}\nEstimated Budget: $${priceEstimate}\n\nProject Notes:\n${notes ?? 'None provided'}`,
+        text: `Name: ${name}\nEmail: ${email}\n\nServices Requested: ${services.join(', ')}\nEstimated Budget: ${priceEstimate === undefined ? 'Not provided' : `$${priceEstimate}`}\n\nProject Notes:\n${notes ?? 'None provided'}`,
       });
     }
 

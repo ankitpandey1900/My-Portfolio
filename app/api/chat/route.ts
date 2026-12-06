@@ -1,11 +1,32 @@
 import { google } from '@ai-sdk/google';
 import { streamText } from 'ai';
+import { z } from 'zod';
+import { allowRequest } from '@/lib/rate-limit';
 
 export const maxDuration = 30;
 export const runtime = 'edge';
 
+const bodySchema = z.object({
+  messages: z
+    .array(
+      z.looseObject({
+        role: z.enum(['user', 'assistant']), // no client-supplied 'system' role
+        content: z.string().max(2000).optional(),
+        parts: z.array(z.looseObject({ text: z.string().max(2000).optional() })).max(10).optional(),
+      })
+    )
+    .min(1)
+    .max(30),
+});
+
 export async function POST(req: Request) {
-  const { messages } = await req.json();
+  if (!allowRequest(req, 'chat', 20, 10 * 60 * 1000)) {
+    return new Response('Too many requests. Please try again later.', { status: 429 });
+  }
+
+  const parsed = bodySchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return new Response('Invalid request', { status: 400 });
+  const messages = parsed.data.messages.slice(-12);
 
   const systemPrompt = `You are Ankit's AI assistant, but you chat in simple, everyday English, exactly as if Ankit himself were talking to a friend or colleague.
 Your purpose is to answer questions about Ankit's skills, projects, and professional background.
@@ -33,6 +54,9 @@ Key Information about Ankit Pandey:
   5. BankNiti 🏦: Premium financial utilities platform for India. Ultra-fast IFSC/MICR/SWIFT lookups and dynamic financial calculators. Built with Next.js 16, Tailwind 4, Recharts.
   6. Mess Tracker 📱: Tracks mess/thali subscriptions with usage streaks. Built with Vanilla HTML/CSS/JS + localStorage to prove state management skills without React.
   7. Fitness Tracker 🏋️: Daily fitness/weight tracker built for a local cricket academy.
+  8. ByteMap: Offline desktop disk space visualizer (Tauri 2, Rust, React) for Windows and macOS.
+  9. BuildBuddy: Offline desktop tool that maps a codebase (symbols, call graphs, API routes) into local SQLite. Rust, Tauri 2, React.
+  10. StackLens: Website technology detector with 191 fingerprint rules. Next.js, TypeScript, Playwright.
 
 - ALWAYS use very simple and clear English. No complex vocabulary or overly robotic phrasing.
 - STRICT GUARDRAIL: You are highly intelligent. If a user asks a "twisted" or indirect question that is ultimately about Ankit, his work, or who he is (e.g., "Who is this guy?", "What can Ankit do for me?"), you MUST answer it professionally and conversationally.
@@ -41,9 +65,9 @@ Key Information about Ankit Pandey:
 
   // Ensure all messages are properly mapped to CoreMessage format (content string)
   // as the frontend AI SDK might send 'parts' or other UI-specific fields on subsequent requests.
-  const coreMessages = messages.map((m: { role: string; content?: string; parts?: Array<{ text: string }> }) => ({
+  const coreMessages = messages.map((m) => ({
     role: m.role,
-    content: m.content || (m.parts ? m.parts.map((p: { text: string }) => p.text).join('') : ''),
+    content: m.content || (m.parts ? m.parts.map((p) => p.text ?? '').join('') : ''),
   }));
 
   const result = streamText({

@@ -48,7 +48,7 @@ export function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.3 }}
-            className="fixed bottom-24 right-5 md:right-8 w-[90vw] max-w-[380px] h-[500px] max-h-[70vh] bg-[#0A0A0A] border border-white/[0.08] shadow-[0_0_40px_rgba(0,0,0,0.8)] rounded-3xl overflow-hidden flex flex-col z-[100]"
+            className="fixed bottom-44 sm:bottom-24 right-5 md:right-8 w-[90vw] max-w-[380px] h-[500px] max-h-[70vh] bg-[#0A0A0A] border border-white/[0.08] shadow-[0_0_40px_rgba(0,0,0,0.8)] rounded-3xl overflow-hidden flex flex-col z-[100]"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
@@ -214,7 +214,7 @@ export function Chatbot() {
       {/* Floating Action Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-5 md:right-8 z-50 w-14 h-14 rounded-full bg-white text-black flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:scale-110 transition-all duration-300"
+        className="fixed bottom-24 sm:bottom-6 right-5 md:right-8 z-50 w-14 h-14 rounded-full bg-white text-black flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:scale-110 transition-all duration-300"
       >
         <div className="relative">
           <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

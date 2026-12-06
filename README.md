@@ -21,7 +21,9 @@ This isn't just a standard scrolling website. It's built to be an **experience**
 
 - 🪐 **Interactive 3D Solar System:** The home page features a fully navigable, WebGL-powered 3D galaxy where planets and orbits are dynamically rendered.
 - 📱 **Apple-Inspired Bento Grids:** The `/resume` and `/freelance` pages use a beautifully minimalist, ultra-clean bento box layout that feels highly premium.
-- ⚡ **Lightning Fast & Static:** I stripped out heavy backend databases. The site is 100% statically generated and lightning fast. 
+- 🎛️ **Two themes:** `/` lets visitors pick **Space** (the 3D experience) or **Normal** (a clean, readable portfolio).
+- 🤖 **AI chat assistant:** a Gemini-powered chatbot that answers questions about me (rate-limited and validated).
+- ⚡ **No database:** nothing is stored server-side; pages are static and fast. 
 - 📬 **Serverless Emails:** The contact forms and quote estimators use Resend to deliver messages directly to my inbox instantly without a database.
 
 ---
@@ -58,6 +60,7 @@ Want to run this on your own machine? It's super simple.
    ```env
    RESEND_API_KEY=your_api_key_here
    NOTIFICATION_EMAIL_RECIPIENT=your_email@example.com
+   GOOGLE_GENERATIVE_AI_API_KEY=your_gemini_key   # for the chatbot
    ```
 
 4. **Start the development server:**

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans, Syne } from 'next/font/google';
 import './globals.css';
 import { ServiceWorkerRegister } from '@/components/pwa/service-worker-register';
+import { ChatbotLazy } from '@/components/ui/chatbot-lazy';
 import { CustomCursor } from '@/components/ui/custom-cursor';
 import { SplashLoader } from '@/components/ui/splash-loader';
 import { cn } from '@/lib/utils';
@@ -65,8 +66,6 @@ export const metadata: Metadata = {
   },
 };
 
-import { Chatbot } from '@/components/ui/chatbot';
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -88,7 +87,7 @@ export default function RootLayout({
         <CustomCursor />
         <SplashLoader />
         {children}
-        <Chatbot />
+        <ChatbotLazy />
       </body>
     </html>
   );

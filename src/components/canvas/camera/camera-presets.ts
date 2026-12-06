@@ -13,9 +13,9 @@ export const CAMERA_PRESETS: Record<CameraPresetType, CameraPreset> = {
     fov: 34,
   },
   system: {
-    position: [-30, 45, 120],
+    position: [0, 360, 620],
     lookAt: [0, 0, 0],
-    fov: 35,
+    fov: 45,
   },
   planet: {
     position: [0, 4, 14],
@@ -31,7 +31,7 @@ export const CAMERA_PRESETS: Record<CameraPresetType, CameraPreset> = {
 
 export const CAMERA_CONSTRAINTS = {
   minDistance: 4,
-  maxDistance: 400,
+  maxDistance: 800,
   minFov: 25,
   maxFov: 75,
 } as const;

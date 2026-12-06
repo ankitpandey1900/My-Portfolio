@@ -13,11 +13,9 @@ import { useRef, useState } from "react";
 export const FloatingDock = ({
   items,
   desktopClassName,
-  mobileClassName,
 }: {
   items: { title: string; icon: React.ReactNode; href: string }[];
   desktopClassName?: string | undefined;
-  mobileClassName?: string | undefined;
 }) => {
   return <FloatingDockDesktop items={items} className={desktopClassName} />;
 };
@@ -31,7 +29,7 @@ const FloatingDockDesktop = ({
   items: { title: string; icon: React.ReactNode; href: string }[];
   className?: string | undefined;
 }) => {
-  let mouseX = useMotionValue(Infinity);
+  const mouseX = useMotionValue(Infinity);
   return (
     <motion.div
       onMouseMove={(e) => mouseX.set(e.pageX)}
@@ -59,23 +57,23 @@ function IconContainer({
   icon: React.ReactNode;
   href: string;
 }) {
-  let ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
-  let distance = useTransform(mouseX, (val) => {
-    let bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
+  const distance = useTransform(mouseX, (val) => {
+    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
     return val - bounds.x - bounds.width / 2;
   });
 
-  let sizeTransform = useTransform(distance, [-150, 0, 150], [40, 80, 40]);
-  let iconSizeTransform = useTransform(distance, [-150, 0, 150], [20, 40, 20]);
+  const sizeTransform = useTransform(distance, [-150, 0, 150], [40, 80, 40]);
+  const iconSizeTransform = useTransform(distance, [-150, 0, 150], [20, 40, 20]);
 
-  let size = useSpring(sizeTransform, {
+  const size = useSpring(sizeTransform, {
     mass: 0.1,
     stiffness: 150,
     damping: 12,
   });
 
-  let iconSize = useSpring(iconSizeTransform, {
+  const iconSize = useSpring(iconSizeTransform, {
     mass: 0.1,
     stiffness: 150,
     damping: 12,

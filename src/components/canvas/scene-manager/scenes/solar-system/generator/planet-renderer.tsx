@@ -91,7 +91,8 @@ function TexturedPlanetReady({
   const emissiveMap = textures[3];
   const clouds = textures[4];
 
-  [map, normalMap, specularMap, emissiveMap, clouds].forEach((texture) => {
+  // Only colour maps are sRGB; normal/roughness data must stay linear.
+  [map, emissiveMap, clouds].forEach((texture) => {
     if (texture) texture.colorSpace = THREE.SRGBColorSpace;
   });
 
@@ -131,9 +132,9 @@ function TexturedPlanetReady({
     [cloudMaterial, surfaceMaterial]
   );
 
-  useFrame((state) => {
-    if (meshRef.current) meshRef.current.rotation.y += entry.rotationSpeed * 0.0015;
-    if (cloudRef.current) cloudRef.current.rotation.y += entry.rotationSpeed * 0.0022;
+  useFrame((state, delta) => {
+    if (meshRef.current) meshRef.current.rotation.y += entry.rotationSpeed * 0.09 * delta;
+    if (cloudRef.current) cloudRef.current.rotation.y += entry.rotationSpeed * 0.132 * delta;
     if (surfaceMaterial?.emissiveMap) {
       const t = state.clock.elapsedTime;
       surfaceMaterial.emissiveIntensity =

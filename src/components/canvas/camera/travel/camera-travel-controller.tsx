@@ -47,7 +47,7 @@ export function CameraTravelController() {
         const simState = useSolarSystemSimulation.getState();
         const planetPos = CameraTargetResolver.resolvePlanetPosition(
           store.currentRequest.targetId,
-          simState.accumulatedTime + durationSec * 0.85
+          simState.accumulatedTime + (simState.isPaused ? 0 : durationSec * simState.timeScale) // where the planet will be on arrival
         );
         endPos = CameraTargetResolver.resolveViewingPosition(
           planetPos,
@@ -107,9 +107,17 @@ export function CameraTravelController() {
       if (progress >= 1.0) {
         store.setState('idle');
         
+        // The path aimed at where the planet would be near the end; re-centre on where it really is now.
+        let finalLook = nextLook;
+        if (focusedTargetIdRef.current) {
+          finalLook = CameraTargetResolver.resolveLivePosition(state.scene, focusedTargetIdRef.current);
+          camera.position.add(finalLook.clone().sub(nextLook));
+          camera.lookAt(finalLook);
+        }
+
         // Sync the OrbitControls target so it doesn't snap back when re-enabled
         if (state.controls) {
-          (state.controls as unknown as { target: THREE.Vector3 }).target.copy(nextLook);
+          (state.controls as unknown as { target: THREE.Vector3 }).target.copy(finalLook);
         }
 
         store.currentRequest?.onComplete?.();

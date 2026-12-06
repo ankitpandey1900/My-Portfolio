@@ -42,7 +42,7 @@ function TexturedMoonReady({
 
   React.useEffect(() => () => material.dispose(), [material]);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     if (!groupRef.current) return;
     const simState = useSolarSystemSimulation.getState();
     const elapsed = simState.accumulatedTime * timeScale;
@@ -53,7 +53,7 @@ function TexturedMoonReady({
       wobble,
       Math.sin(angle) * moon.orbitRadius
     );
-    if (meshRef.current) meshRef.current.rotation.y += 0.012 * simState.timeScale;
+    if (meshRef.current) meshRef.current.rotation.y += 0.72 * delta * simState.timeScale;
   });
 
   return (
@@ -110,7 +110,7 @@ function ProceduralMoon({
 
   React.useEffect(() => () => material.dispose(), [material]);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
     if (!groupRef.current) return;
     const simState = useSolarSystemSimulation.getState();
     const elapsed = simState.accumulatedTime * timeScale;
@@ -122,8 +122,8 @@ function ProceduralMoon({
       Math.sin(angle) * moon.orbitRadius
     );
     if (!meshRef.current) return;
-    meshRef.current.rotation.y += 0.012 * simState.timeScale;
-    const sunDir = meshRef.current.getWorldPosition(new THREE.Vector3()).negate().normalize();
+    meshRef.current.rotation.y += 0.72 * delta * simState.timeScale;
+    const sunDir = meshRef.current.getWorldPosition(tmpSunDir).negate().normalize();
     if (material.uniforms.uSunDirection?.value) {
       material.uniforms.uSunDirection.value.copy(sunDir);
     }
@@ -136,6 +136,8 @@ function ProceduralMoon({
     </mesh>
   );
 }
+
+const tmpSunDir = new THREE.Vector3();
 
 export function MoonOrbit({ moon, timeScale = 1 }: MoonOrbitProps) {
   const groupRef = React.useRef<THREE.Group>(null);

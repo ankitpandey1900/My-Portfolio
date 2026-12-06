@@ -216,6 +216,109 @@ Building the terminal-inspired UI with Next.js and Tailwind CSS.
 **Phase 3: Production**  
 Optimizing edge functions for ultra-fast global response times.
 `
+  },
+  {
+    id: "bytemap",
+    slug: "bytemap",
+    title: "ByteMap",
+    tagline: "Desktop disk space visualizer",
+    category: "Desktop App",
+    techStack: ['Tauri 2','Rust','React 19','Vite','Tailwind'],
+    liveLink: "https://bytemap.alltracker.online/",
+    githubLink: "https://github.com/ankitpandey1900/ByteMap",
+    accentColor: "from-amber-400 to-orange-500",
+    content: `
+## Overview
+
+ByteMap is a fast, private disk space analyzer for Windows and macOS. It shows where your disk space actually went using an interactive treemap.
+
+### Highlights
+
+- Native-speed scanning written in Rust
+- Interactive, animated treemap
+- Zero database, zero telemetry, 100% offline
+`
+  },
+  {
+    id: "buildbuddy",
+    slug: "buildbuddy",
+    title: "BuildBuddy",
+    tagline: "Know a codebase before you change it",
+    category: "Desktop App",
+    techStack: ['Rust','Tauri 2','React 18','Vite','SQLite'],
+    liveLink: "https://buildbuddy-website.vercel.app/",
+    githubLink: "https://github.com/ankitpandey1900/BuildBuddy",
+    accentColor: "from-indigo-400 to-blue-500",
+    content: `
+## Overview
+
+BuildBuddy is an offline desktop tool for codebase mapping and static analysis. It scans a local repository into files, symbols, call graphs, API routes, database tables and static findings, all stored in a local SQLite database.
+
+### Highlights
+
+- Runs on Windows, macOS and Linux
+- Zero telemetry, fully offline
+`
+  },
+  {
+    id: "stacklens",
+    slug: "stacklens",
+    title: "StackLens",
+    tagline: "Website technology detector",
+    category: "Developer Tool",
+    techStack: ['Next.js','TypeScript','Playwright','Cheerio'],
+    githubLink: "https://github.com/ankitpandey1900/StackLens",
+    accentColor: "from-zinc-300 to-zinc-500",
+    content: `
+## Overview
+
+Give StackLens any public URL and it detects the technologies behind the site, with versions, confidence levels and evidence. It has no database, no login and no external AI APIs. Results live only in your browser session.
+
+### How it works
+
+- Reads HTTP headers and HTML, then inspects linked CSS and JS bundles
+- Launches an isolated Playwright Chromium for script-heavy pages
+- Checks 191 rules across 18 categories, and never guesses a version it cannot prove
+- Blocks private and internal addresses before scanning
+`
+  },
+  {
+    id: "bankniti",
+    slug: "bankniti",
+    title: "BankNiti",
+    tagline: "Financial utilities for India",
+    category: "Fintech Tool",
+    techStack: ['Next.js 16','Tailwind 4','Recharts'],
+    liveLink: "https://bankniti.vercel.app",
+    githubLink: "https://github.com/ankitpandey1900/bankniti",
+    accentColor: "from-emerald-400 to-teal-500",
+    content: `
+## Overview
+
+BankNiti is a financial utilities platform for India with fast IFSC, MICR and SWIFT lookups and dynamic financial calculators.
+`
+  },
+  {
+    id: "banaras-mehfil",
+    slug: "banaras-mehfil",
+    title: "Banaras Mehfil",
+    tagline: "An evening at a Banaras ghat, as a music player",
+    category: "Creative Web",
+    techStack: ['Next.js','TypeScript'],
+    liveLink: "https://banaras-mehfil.vercel.app",
+    githubLink: "https://github.com/ankitpandey1900/banaras_mehfil",
+    accentColor: "from-orange-400 to-rose-500",
+    content: `
+## Overview
+
+Banaras Mehfil is an immersive digital music experience inspired by sitting at a Banaras ghat during an evening of live music. Instead of a generic music UI, the design brings the atmosphere and warmth of the ghats into the experience.
+
+### Highlights
+
+- Glassmorphic capsule player
+- Ambient floating diyas
+- Devanagari notes
+`
   }
 ];
 

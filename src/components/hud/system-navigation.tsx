@@ -253,7 +253,7 @@ export function SystemNavigation() {
                         <button
                           type="button"
                           className="command-deck__planet command-deck__planet--overview"
-                          onClick={() => NavigationController.viewSystemOverview()}
+                          onClick={() => { setExpanded(false); NavigationController.viewSystemOverview(); }}
                           disabled={travelling}
                         >
                           <span className="command-deck__planet-index">00</span>
@@ -285,7 +285,7 @@ export function SystemNavigation() {
                                     string
                                   >
                                 }
-                                onClick={() => NavigationController.explorePlanet(planet.id)}
+                                onClick={() => { setExpanded(false); NavigationController.explorePlanet(planet.id); }}
                                 disabled={travelling}
                                 variants={fadeUp}
                                 initial="hidden"
