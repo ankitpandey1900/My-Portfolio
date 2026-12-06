@@ -12,7 +12,6 @@ import { CameraOrbitControls } from './camera/camera-orbit-controls';
 import { CameraKeyboardControls } from './camera/camera-keyboard-controls';
 import { CameraFovController } from './camera/camera-fov-controller';
 import { CameraTravelProvider } from './camera/travel/camera-travel-provider';
-import { EffectsPipeline } from './effects/effects-pipeline';
 import { SpaceEnvironment } from './environment/space-environment';
 import { LightingRig } from './lights/lighting-rig';
 import { AssetLoaderManager } from './loaders/asset-loader-manager';
@@ -37,16 +36,20 @@ export function ExperienceCanvas() {
   return (
     <CanvasProvider>
       <AssetLoaderManager>
-        <SpaceEnvironment />
+        {/* Own boundaries: a texture reload in one part must not blank the whole scene. */}
+        <React.Suspense fallback={null}>
+          <SpaceEnvironment />
+        </React.Suspense>
         <LightingRig />
         <CameraTravelProvider>
           <CameraManager />
           <CameraOrbitControls />
           <CameraKeyboardControls />
           <CameraFovController />
-          <SceneManagerCore />
+          <React.Suspense fallback={null}>
+            <SceneManagerCore />
+          </React.Suspense>
         </CameraTravelProvider>
-        <EffectsPipeline />
         <RenderPipeline />
 
         {debugHud ? <DebugPanel /> : null}

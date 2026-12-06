@@ -14,12 +14,13 @@ export const ENVIRONMENT_CONFIG = {
 
   // Quality scaling bounds (driven by global QualityTier)
   qualityBounds: {
+    // fog is off at every tier: it blacked out the wide system overview
     ultra: {
-      fogEnabled: true,
+      fogEnabled: false,
       iblResolution: 1024,
     },
     high: {
-      fogEnabled: true,
+      fogEnabled: false,
       iblResolution: 512,
     },
     medium: {

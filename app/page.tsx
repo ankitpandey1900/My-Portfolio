@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 const THEMES = [
-  { href: '/space', title: 'Space', desc: 'An immersive 3D solar system. Planets are my sections.' },
+  { href: '/solar-system', title: 'Space', desc: 'An immersive 3D solar system. Planets are my sections.' },
   { href: '/profile', title: 'Profile', desc: 'A clean, simple page with everything laid out to read.' },
 ];
 

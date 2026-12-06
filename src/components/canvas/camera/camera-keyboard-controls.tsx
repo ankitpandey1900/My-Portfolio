@@ -91,6 +91,7 @@ export function CameraKeyboardControls() {
     };
   }, [enabled]);
 
+  // Default priority on purpose: any useFrame priority > 0 turns off R3F auto-render and the scene goes blank.
   useFrame((_, delta) => {
     if (!enabled || !controls) return;
 
@@ -137,14 +138,14 @@ export function CameraKeyboardControls() {
     camera.position.copy(target).add(offset);
     camera.lookAt(target);
     orbit.update();
-  }, 1);
+  });
 
   useFrame(() => {
     if (!enabled || !controls) return;
     if (keysRef.current.size === 0) {
       controls.enableDamping = true;
     }
-  }, 2);
+  });
 
   return null;
 }

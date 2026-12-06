@@ -42,16 +42,29 @@ export function ExperienceList() {
 
 export function ProjectList({ projects }: { projects: typeof PROJECTS }) {
   return (
-    <ul className="divide-y divide-nfg/10">
+    <ul className="grid sm:grid-cols-2 gap-5">
       {projects.map((p) => {
         const slug = p.name.toLowerCase().replace(/ /g, '-');
+        const hasCase = !!getProjectBySlug(slug);
+        const isSvg = !!p.preview?.endsWith('.svg');
         return (
-          <li key={p.id} className="py-4 first:pt-0 last:pb-0 flex gap-4">
-            <ProjectLogo name={p.name} logo={p.logo} className="size-10 mt-1" />
-            <div className="flex-1">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <li key={p.id} className="border border-nfg/10 flex flex-col">
+            {p.preview && (
+              <div className="aspect-[8/5] overflow-hidden border-b border-nfg/10 bg-nfg/5">
+                <Image
+                  src={p.preview}
+                  alt={`${p.name} preview`}
+                  width={800}
+                  height={500}
+                  unoptimized={isSvg}
+                  className={`size-full ${isSvg ? 'object-contain' : 'object-cover object-top'}`}
+                />
+              </div>
+            )}
+            <div className="p-5 flex flex-col flex-1">
               <h3 className="font-serif text-xl flex items-center gap-2">
-                {getProjectBySlug(slug) ? <Link href={`/projects/${slug}`} className="hover:underline">{p.name}</Link> : p.name}
+                <ProjectLogo name={p.name} logo={p.logo} className="size-6" />
+                {p.name}
                 {p.status && (
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-sans text-nfg/50">
                     <span className={`size-1.5 rounded-full ${p.status === 'live' ? 'bg-naccent' : 'bg-amber-500'}`} />
@@ -59,18 +72,18 @@ export function ProjectList({ projects }: { projects: typeof PROJECTS }) {
                   </span>
                 )}
               </h3>
-              <span className="text-sm space-x-4">
+              <p className="text-nfg/60 text-sm mt-2">{p.description}</p>
+              {p.metric && <p className="text-xs text-naccent mt-2">{p.metric}</p>}
+              <ul className="flex flex-wrap gap-1.5 mt-3">
+                {p.stack.map((t) => (
+                  <li key={t} className="text-[11px] px-2 py-0.5 rounded-full border border-nfg/15 text-nfg/60">{t}</li>
+                ))}
+              </ul>
+              <span className="text-sm space-x-4 mt-auto pt-4">
+                {hasCase && <Link href={`/projects/${slug}`} className="underline">Case study</Link>}
                 {p.href && <a href={p.href} {...ext} className="underline">Live</a>}
                 {p.github && <a href={p.github} {...ext} className="underline">GitHub</a>}
               </span>
-            </div>
-            <p className="text-nfg/60 text-sm mt-1">{p.description}</p>
-            {p.metric && <p className="text-xs text-naccent mt-2">{p.metric}</p>}
-            <ul className="flex flex-wrap gap-1.5 mt-2">
-              {p.stack.map((t) => (
-                <li key={t} className="text-[11px] px-2 py-0.5 rounded-full border border-nfg/15 text-nfg/60">{t}</li>
-              ))}
-            </ul>
             </div>
           </li>
         );
@@ -91,7 +104,7 @@ export function NormalPortfolio() {
           <h1 className="font-serif text-4xl md:text-5xl">{RESUME_PROFILE.name}</h1>
           <p className="text-nfg/60 mt-2">{RESUME_PROFILE.headline}</p>
           <p className="text-sm text-nfg/40 mt-1 flex items-center gap-4">{RESUME_PROFILE.location} <ViewCounter /></p>
-          <ul className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+          <ul className="grid grid-cols-2 gap-4 mt-6 max-w-xs">
             {RESUME_PROFILE.metrics.map((m) => (
               <li key={m.label}><span className="block font-serif text-2xl tabular-nums">{m.value}</span><span className="block text-xs text-nfg/40 mt-1">{m.label}</span></li>
             ))}
@@ -159,6 +172,7 @@ export function NormalPortfolio() {
 
         <Section title="Contact">
           <ul className="space-y-1 text-sm">
+            <li><Link className="underline" href="/profile/contact">Send a message</Link></li>
             <li><a className="underline" href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a></li>
             <li><a className="underline" href="https://github.com/ankitpandey1900" {...ext}>GitHub</a></li>
             <li><a className="underline" href={CONTACT_INFO.linkedin} {...ext}>LinkedIn</a></li>

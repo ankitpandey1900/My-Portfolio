@@ -1,9 +1,11 @@
 'use client';
 
 import * as React from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export function SplashLoader() {
+  const pathname = usePathname();
   const [isLoading, setIsLoading] = React.useState(true);
   const [progress, setProgress] = React.useState(0);
   const mountTime = React.useRef(0);
@@ -52,6 +54,9 @@ export function SplashLoader() {
       return () => clearTimeout(timeout);
     }
   }, [progress]);
+
+  // Only the 3D page needs a loading screen; Profile and case-study pages are plain HTML.
+  if (pathname !== '/solar-system') return null;
 
   return (
     <>

@@ -24,6 +24,7 @@ export interface ProjectEntry {
   href?: string;
   github?: string;
   logo?: string;
+  preview?: string;
   metric?: string;
   status?: 'live' | 'building' | 'archived';
 }
@@ -158,8 +159,6 @@ export const RESUME_PROFILE: ResumeProfile = {
   metrics: [
     { label: 'Product Hours', value: '1500+' },
     { label: 'Live Projects', value: '8+' },
-    { label: 'Primary Stack', value: 'TS/Next' },
-    { label: 'Timeline', value: '2024-2028' },
   ],
   focusAreas: [
     'Full-stack product engineering',
@@ -181,6 +180,7 @@ export const PROJECTS: ProjectEntry[] = [
     href: 'https://www.alltracker.online/',
     github: 'https://github.com/ankitpandey1900/AllTracker',
     logo: '/assets/logos/alltracker.svg',
+    preview: '/assets/previews/alltracker.jpg',
     metric: '500+ hours of development',
     status: 'live',
   },
@@ -194,6 +194,7 @@ export const PROJECTS: ProjectEntry[] = [
     href: 'https://tallymate.alltracker.online/',
     github: 'https://github.com/ankitpandey1900/tallymate',
     logo: '/assets/logos/tallymate.png',
+    preview: '/assets/previews/tallymate.jpg',
     metric: 'Budgets, debts and bill splitting',
     status: 'live',
   },
@@ -207,6 +208,7 @@ export const PROJECTS: ProjectEntry[] = [
     href: 'https://ipwala.vercel.app/',
     github: 'https://github.com/ankitpandey1900/ipwala',
     logo: '/assets/logos/ipwala.png',
+    preview: '/assets/previews/ipwala.jpg',
     status: 'live',
   },
   {
@@ -219,6 +221,7 @@ export const PROJECTS: ProjectEntry[] = [
     href: 'https://bytemap.alltracker.online/',
     github: 'https://github.com/ankitpandey1900/ByteMap',
     logo: '/assets/logos/bytemap.webp',
+    preview: '/assets/previews/bytemap.jpg',
     metric: 'Latest release v1.0.14 · Windows & macOS',
     status: 'live',
   },
@@ -232,6 +235,7 @@ export const PROJECTS: ProjectEntry[] = [
     href: 'https://buildbuddy-website.vercel.app/',
     github: 'https://github.com/ankitpandey1900/BuildBuddy',
     logo: '/assets/logos/buildbuddy.png',
+    preview: '/assets/previews/buildbuddy.jpg',
     metric: 'Latest release v1.0.4 · Windows, macOS & Linux',
     status: 'live',
   },
@@ -242,7 +246,9 @@ export const PROJECTS: ProjectEntry[] = [
     description:
       'Paste any public URL and see the technologies behind it. 191 fingerprint rules across 18 categories, with versions and evidence. Stateless, no database.',
     stack: ['Next.js', 'TypeScript', 'Playwright', 'Cheerio'],
+    href: 'https://stacklens1.vercel.app',
     github: 'https://github.com/ankitpandey1900/StackLens',
+    preview: '/assets/previews/stacklens.jpg',
     metric: '191 detection rules · 18 categories',
     status: 'building',
   },

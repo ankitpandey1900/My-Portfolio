@@ -371,6 +371,7 @@ A few things I'm proud of in here:
     tagline: "Website technology detector",
     category: "Developer Tool",
     techStack: ['Next.js','TypeScript','Playwright','Cheerio'],
+    liveLink: "https://stacklens1.vercel.app",
     githubLink: "https://github.com/ankitpandey1900/StackLens",
     accentColor: "from-zinc-300 to-zinc-500",
     content: `
