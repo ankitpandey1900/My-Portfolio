@@ -28,7 +28,13 @@ export function GithubHeatmap() {
   const pad = first ? new Date(`${first.date}T00:00:00Z`).getUTCDay() : 0;
   const cells: (Day | null)[] = [...Array<null>(pad).fill(null), ...data.contributions];
   const weeks = Math.ceil(cells.length / 7);
-  const cols = { gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` };
+  const cellSize = 10;
+  const gap = 3;
+  const minWidth = weeks * cellSize + (weeks - 1) * gap;
+  const cols = {
+    gridTemplateColumns: `repeat(${weeks}, minmax(${cellSize}px, 1fr))`,
+    minWidth,
+  };
 
   // Label a column when its month differs from the previous label, skipping labels that would overlap.
   const labels: { col: number; text: string }[] = [];
@@ -47,28 +53,45 @@ export function GithubHeatmap() {
 
   return (
     <div>
-      <div className="grid gap-[3px] text-[11px] opacity-50 mb-1.5" style={cols}>
-        {labels.map((l) => (
-          <span key={l.col} className="whitespace-nowrap" style={{ gridColumnStart: l.col }}>{l.text}</span>
-        ))}
-      </div>
       <div
-        className="grid grid-flow-col grid-rows-7 gap-[3px]"
-        style={cols}
-        role="img"
-        aria-label={`${data.total} GitHub contributions in the last year`}
+        className="overflow-x-auto pb-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-naccent"
+        role="region"
+        aria-label="GitHub contributions calendar"
+        tabIndex={0}
       >
-        {cells.map((d, i) => (
-          <div
-            key={i}
-            title={d ? `${d.count} contributions on ${d.date}` : undefined}
-            className={`aspect-square rounded-[2px] ${d ? LEVEL_COLOR[d.level] : ''}`}
-          />
-        ))}
+        <div className="grid gap-[3px] text-[11px] opacity-50 mb-1.5" style={cols}>
+          {labels.map((l) => (
+            <span
+              key={l.col}
+              className="whitespace-nowrap"
+              style={{
+                gridColumnStart: l.col,
+                gridColumnEnd: `span ${Math.min(3, weeks - l.col + 1)}`,
+                justifySelf: l.col === weeks ? 'end' : undefined,
+              }}
+            >
+              {l.text}
+            </span>
+          ))}
+        </div>
+        <div
+          className="grid grid-flow-col grid-rows-7 gap-[3px]"
+          style={cols}
+          role="img"
+          aria-label={`${data.total} GitHub contributions in the last year`}
+        >
+          {cells.map((d, i) => (
+            <div
+              key={i}
+              title={d ? `${d.count} contributions on ${d.date}` : undefined}
+              className={`aspect-square rounded-[2px] ${d ? LEVEL_COLOR[d.level] : ''}`}
+            />
+          ))}
+        </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mt-3 text-xs opacity-60">
+      <div className="mt-3 flex flex-col gap-2 text-xs opacity-60 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <span>{data.total.toLocaleString()} contributions in the last year</span>
-        <span className="flex items-center gap-1.5">
+        <span className="flex items-center gap-1.5" aria-label="Contribution intensity: less to more">
           Less
           {LEVEL_COLOR.map((c) => (
             <span key={c} className={`size-[11px] rounded-[2px] ${c}`} />
