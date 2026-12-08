@@ -39,6 +39,13 @@ function isFormField(target: EventTarget | null): boolean {
   return Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
 }
 
+function isInteractiveTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return Boolean(
+    target.closest('input, textarea, select, button, a[href], summary, [contenteditable="true"]')
+  );
+}
+
 export function SystemNavigation() {
   const heroPhase = useHomePlanetStore((s) => s.phase);
   const navState = useNavigationStore((s) => s.state);
@@ -70,6 +77,8 @@ export function SystemNavigation() {
         else setExpanded(false);
         return;
       }
+
+      if (isInteractiveTarget(event.target)) return;
 
       if (event.key === 'Enter' && exploring && currentPlanetId) {
         event.preventDefault();
@@ -106,10 +115,10 @@ export function SystemNavigation() {
   const statusLabel = travelling
     ? 'In transit'
     : inSection
-      ? 'Sector open'
+      ? 'Viewing section'
       : exploring
         ? 'Exploring planet'
-        : 'Orbit stable';
+        : 'Select a planet to explore';
 
   return (
     <>
@@ -117,8 +126,8 @@ export function SystemNavigation() {
 
       <motion.div
         className={cn(
-          'fixed z-40 bottom-6 left-1/2 -translate-x-1/2 w-full max-w-[800px] px-4',
-          expanded ? 'bottom-6' : 'bottom-6',
+          'fixed z-40 left-1/2 -translate-x-1/2 w-full max-w-[800px] px-4',
+          inSection ? 'bottom-44 sm:bottom-24' : 'bottom-6',
           travelling && 'pointer-events-none opacity-50'
         )}
         role="region"
@@ -161,37 +170,50 @@ export function SystemNavigation() {
               </motion.span>
             </button>
 
-            {!expanded && !inSection ? (
-              <div className="flex items-center gap-2 sm:gap-4 pr-2" aria-label="Quick actions">
-                <button
-                  type="button"
-                  className="hidden sm:flex shrink-0 items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] transition-all border border-white/10 text-white/70 text-[11px] font-sans font-semibold tracking-wide whitespace-nowrap"
-                  onClick={() => NavigationController.viewSystemOverview()}
-                  disabled={travelling}
-                >
-                  <span>Overview</span>
-                  <KeyCap label="0" size="sm" />
-                </button>
-                <div
-                  className="hidden lg:flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.02] border border-white/[0.05]"
-                  aria-hidden
-                >
-                  <KeyCap label="W" active={isPressed('w')} size="sm" />
-                  <KeyCap label="A" active={isPressed('a')} size="sm" />
-                  <KeyCap label="S" active={isPressed('s')} size="sm" />
-                  <KeyCap label="D" active={isPressed('d')} size="sm" />
-                </div>
+            {!expanded ? (
+              <div className="flex items-center gap-2 sm:gap-4 pr-2" aria-label={inSection ? 'Section actions' : 'Quick actions'}>
+                {inSection ? (
+                  <button
+                    type="button"
+                    className="shrink-0 px-4 py-2 rounded-full bg-white text-black hover:bg-white/90 hover:scale-105 active:scale-95 transition-all text-[10px] font-sans font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(255,255,255,0.15)] whitespace-nowrap"
+                    onClick={() => NavigationController.goHome()}
+                    disabled={travelling}
+                  >
+                    Return to system
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="hidden sm:flex shrink-0 items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] transition-all border border-white/10 text-white/70 text-[11px] font-sans font-semibold tracking-wide whitespace-nowrap"
+                      onClick={() => NavigationController.viewSystemOverview()}
+                      disabled={travelling}
+                    >
+                      <span>Overview</span>
+                      <KeyCap label="0" size="sm" />
+                    </button>
+                    <div
+                      className="hidden lg:flex shrink-0 items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.02] border border-white/[0.05]"
+                      aria-hidden
+                    >
+                      <KeyCap label="W" active={isPressed('w')} size="sm" />
+                      <KeyCap label="A" active={isPressed('a')} size="sm" />
+                      <KeyCap label="S" active={isPressed('s')} size="sm" />
+                      <KeyCap label="D" active={isPressed('d')} size="sm" />
+                    </div>
 
-                <button
-                  type="button"
-                  className="shrink-0 px-5 py-2 rounded-full bg-white text-black hover:bg-white/90 hover:scale-105 active:scale-95 transition-all text-[10px] font-sans font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(255,255,255,0.15)] ml-2 sm:ml-0 whitespace-nowrap"
-                  onClick={() => {
-                    setTab('destinations');
-                    setExpanded(true);
-                  }}
-                >
-                  Destinations
-                </button>
+                    <button
+                      type="button"
+                      className="shrink-0 px-5 py-2 rounded-full bg-white text-black hover:bg-white/90 hover:scale-105 active:scale-95 transition-all text-[10px] font-sans font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(255,255,255,0.15)] ml-2 sm:ml-0 whitespace-nowrap"
+                      onClick={() => {
+                        setTab('destinations');
+                        setExpanded(true);
+                      }}
+                    >
+                      Destinations
+                    </button>
+                  </>
+                )}
               </div>
             ) : null}
           </div>
@@ -317,10 +339,18 @@ export function SystemNavigation() {
                     )}
                   </>
                 ) : (
-                  <p className="command-deck__section-note type-body">
-                    Viewing {currentSection ?? 'sector'}. Press Esc or Return to orbit to keep
-                    exploring.
-                  </p>
+                  <div className="flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="command-deck__section-note type-body">
+                      Viewing {currentSection ?? 'section'}. Return to the system to keep exploring.
+                    </p>
+                    <button
+                      type="button"
+                      className="shrink-0 rounded-full border border-white/15 px-4 py-2 text-[10px] font-sans font-bold uppercase tracking-widest text-white/75 transition-colors hover:border-white/30 hover:text-white"
+                      onClick={() => NavigationController.goHome()}
+                    >
+                      Return to system
+                    </button>
+                  </div>
                 )}
 
                 <footer className="command-deck__footer">

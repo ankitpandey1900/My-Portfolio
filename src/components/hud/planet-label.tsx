@@ -28,8 +28,8 @@ export function PlanetLabel() {
         <motion.div
           key={planet.id}
           className="planet-label"
-          role="status"
-          aria-live="polite"
+          role="group"
+          aria-label={`${planet.displayName} planet information`}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
@@ -44,7 +44,20 @@ export function PlanetLabel() {
               {isFocused ? 'In orbit' : 'Destination'}
             </span>
             <span className="planet-label__name type-display">{planet.displayName}</span>
-            <span className="planet-label__desc type-body">{planet.description}</span>
+            <details className="planet-label__info">
+              <summary className="planet-label__info-toggle">
+                <span>Planet info</span>
+                <span className="planet-label__info-icon" aria-hidden="true">+</span>
+              </summary>
+              <div className="planet-label__info-content">
+                <p className="planet-label__desc type-body">{planet.description}</p>
+                <p className="planet-label__hint type-label">
+                  {isFocused
+                    ? 'Use View details to open this section.'
+                    : 'Click to fly here · Press Enter or double-click to open.'}
+                </p>
+              </div>
+            </details>
 
             {isFocused ? (
               <button
@@ -52,13 +65,9 @@ export function PlanetLabel() {
                 className="planet-label__enter"
                 onClick={() => NavigationController.enterPlanetSection(planet.id)}
               >
-                Enter sector
+                View details
               </button>
-            ) : (
-              <span className="planet-label__hint type-label">
-                Click to fly · Drag to orbit · Double-click or Enter to open
-              </span>
-            )}
+            ) : null}
           </div>
         </motion.div>
       ) : null}

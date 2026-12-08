@@ -39,7 +39,9 @@ export function CameraTravelController() {
       let endPos: THREE.Vector3;
       let endLook: THREE.Vector3;
 
-      const durationSec = (store.currentRequest.durationMs || 3200) / 1000;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const durationMs = store.currentRequest.durationMs ?? 3200;
+      const durationSec = (prefersReducedMotion ? 0 : durationMs) / 1000;
 
       if (store.currentRequest.targetId) {
         const planetEntry = PlanetRegistry.get(store.currentRequest.targetId);

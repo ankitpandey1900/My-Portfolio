@@ -4,6 +4,9 @@ import * as React from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useStore } from '@/lib/store';
+import { useCameraTravelStore } from '@/components/canvas/camera/travel/camera-travel-state';
+import { useSolarSystemSimulation } from '@/components/canvas/scene-manager/scenes/solar-system/solar-system-store';
+import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { WebGLErrorBoundary } from './webgl-error-boundary';
 
 interface CanvasProviderProps {
@@ -14,6 +17,10 @@ export function CanvasProvider({ children }: CanvasProviderProps) {
   const dpr = useStore((state) => state.dpr);
   const isRenderActive = useStore((state) => state.isRenderActive);
   const setRenderActive = useStore((state) => state.setRenderActive);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const isPaused = useSolarSystemSimulation((state) => state.isPaused);
+  const travelState = useCameraTravelStore((state) => state.state);
+  const isTravelling = travelState === 'preparing' || travelState === 'travelling';
   const [canvasKey, setCanvasKey] = React.useState(0);
 
   const handleContextLost = React.useCallback(
@@ -44,7 +51,13 @@ export function CanvasProvider({ children }: CanvasProviderProps) {
         <Canvas
           key={canvasKey}
           dpr={dpr}
-          frameloop={isRenderActive ? 'always' : 'never'}
+          frameloop={
+            !isRenderActive
+              ? 'never'
+              : prefersReducedMotion && isPaused && !isTravelling
+                ? 'demand'
+                : 'always'
+          }
           camera={{
             fov: 34,
             near: 0.1,
