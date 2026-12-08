@@ -5,7 +5,7 @@ import { MissionCard, MissionGrid } from '../ui/mission-card';
 
 export function AboutSection() {
   return (
-    <div className="mission-stack">
+    <div className="flex flex-col gap-4">
       {ABOUT_CONTENT.story.map((paragraph, index) => (
         <MissionCard
           key={paragraph.slice(0, 24)}

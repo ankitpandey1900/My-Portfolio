@@ -49,9 +49,9 @@ export interface ProfileInfo {
 export const SECTION_META: Record<SectionId, SectionMeta> = {
   home: {
     id: 'home',
-    eyebrow: 'Origin',
-    title: 'Mission origin',
-    subtitle: 'Entry point to the system. Your coordinates in the portfolio universe.',
+    eyebrow: 'Overview',
+    title: 'About me',
+    subtitle: 'A quick introduction to my work, current focus, and direction.',
   },
   about: {
     id: 'about',
@@ -67,21 +67,21 @@ export const SECTION_META: Record<SectionId, SectionMeta> = {
   },
   services: {
     id: 'services',
-    eyebrow: 'Services',
+    eyebrow: 'What I do',
     title: 'Capabilities',
     subtitle: 'What I build for teams, founders, and products.',
   },
   skills: {
     id: 'skills',
     eyebrow: 'Skills',
-    title: 'Systems toolkit',
+    title: 'Technical skills',
     subtitle: 'Languages, frameworks, and tools in active rotation.',
   },
   experience: {
     id: 'experience',
     eyebrow: 'Experience',
     title: 'Work History',
-    subtitle: 'My professional journey and technical roles.',
+    subtitle: 'Current role, responsibilities, and professional experience.',
   },
   education: {
     id: 'education',
@@ -92,14 +92,14 @@ export const SECTION_META: Record<SectionId, SectionMeta> = {
   hackathons: {
     id: 'hackathons',
     eyebrow: 'Hackathons',
-    title: 'Rapid Prototypes',
-    subtitle: 'Projects built under pressure and shipped under constraints.',
+    title: 'Hackathon experience',
+    subtitle: 'Open-source contributions and projects built under time constraints.',
   },
   github: {
     id: 'github',
-    eyebrow: 'Open Source',
+    eyebrow: 'Open source',
     title: 'GitHub Activity',
-    subtitle: 'Repositories, contributions, and open collaboration.',
+    subtitle: 'Profile, repositories, and contribution activity.',
   },
   blogs: {
     id: 'blogs',
@@ -110,14 +110,14 @@ export const SECTION_META: Record<SectionId, SectionMeta> = {
   contact: {
     id: 'contact',
     eyebrow: 'Contact',
-    title: 'Open channel',
-    subtitle: 'Reach out for collaborations, opportunities, or interesting builds.',
+    title: 'Get in touch',
+    subtitle: 'Reach out about opportunities, collaborations, or a project.',
   },
   freelance: {
     id: 'freelance',
-    eyebrow: 'Freelance',
-    title: 'Client Projects',
-    subtitle: 'Professional engagements and independent builds.',
+    eyebrow: 'Independent work',
+    title: 'Freelance work',
+    subtitle: 'Current freelance role, responsibilities, and delivery experience.',
   },
 };
 
@@ -324,11 +324,4 @@ export const CONTACT_INFO = {
   twitter: 'https://x.com/ankitpandey190',
   availability: 'Open to full-stack roles, collaborations, and interesting builds',
 };
-
-export const TESTIMONIALS = [
-  {
-    quote: 'Currently in debugging mode... but shipping anyway.',
-    author: 'GitHub profile',
-  },
-];
 

@@ -23,18 +23,17 @@ export function MissionCard({
   className,
 }: MissionCardProps) {
   return (
-    <article className={cn('mission-log', className)}>
-      {(id || status) && (
-        <header className="mission-log__head">
-          {id ? <span className="mission-log__id">{id}</span> : <span />}
-          <span className="mission-log__status" data-status={status}>
-            {status.toUpperCase()}
-          </span>
-        </header>
+    <article
+      className={cn(
+        'border border-nfg/10 bg-nfg/[0.02] p-5 transition-colors hover:bg-nfg/[0.04] sm:p-6',
+        className
       )}
-      <h3 className="mission-log__title">{title}</h3>
-      {tagline ? <p className="mission-log__tagline">{tagline}</p> : null}
-      {body ? <p className="mission-log__body">{body}</p> : null}
+      data-entry-id={id}
+      data-status={status}
+    >
+      <h3 className="font-serif text-xl leading-snug text-nfg sm:text-2xl">{title}</h3>
+      {tagline ? <p className="mt-1 text-xs text-nfg/45">{tagline}</p> : null}
+      {body ? <p className="mt-3 text-sm leading-6 text-nfg/65">{body}</p> : null}
       {children}
     </article>
   );
@@ -47,7 +46,7 @@ interface MissionGridProps {
 
 export function MissionGrid({ children, columns = 2 }: MissionGridProps) {
   return (
-    <div className={cn('mission-grid', columns === 1 && 'mission-grid--single')}>{children}</div>
+    <div className={cn('grid grid-cols-1 gap-4', columns === 2 && 'sm:grid-cols-2')}>{children}</div>
   );
 }
 
@@ -57,9 +56,11 @@ interface MissionTagsProps {
 
 export function MissionTags({ items }: MissionTagsProps) {
   return (
-    <ul className="mission-log__stack">
+    <ul className="mt-4 flex flex-wrap gap-2">
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item} className="rounded-full border border-nfg/10 px-2.5 py-1 text-[11px] text-nfg/55">
+          {item}
+        </li>
       ))}
     </ul>
   );
@@ -70,7 +71,7 @@ interface MissionActionsProps {
 }
 
 export function MissionActions({ children }: MissionActionsProps) {
-  return <div className="mission-log__actions">{children}</div>;
+  return <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">{children}</div>;
 }
 
 export function MissionLink({
@@ -85,7 +86,7 @@ export function MissionLink({
   return (
     <a
       href={href}
-      className="mission-log__link"
+      className="text-sm text-nfg/70 underline underline-offset-4 transition-colors hover:text-naccent"
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {children}

@@ -6,7 +6,7 @@ import { MissionActions, MissionCard, MissionGrid, MissionLink } from '../ui/mis
 
 export function ContactSection() {
   return (
-    <div className="mission-stack">
+    <div className="flex flex-col gap-4">
       <MissionCard
         id="COM-01"
         status="live"

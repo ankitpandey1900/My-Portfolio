@@ -1,12 +1,12 @@
 'use client';
 
 import { QuoteForm } from '@/features/services/quote-form';
-import { CONTACT_INFO, SERVICES, TESTIMONIALS } from '../content/portfolio-content';
+import { CONTACT_INFO, SERVICES } from '../content/portfolio-content';
 import { MissionActions, MissionCard, MissionGrid, MissionLink, MissionTags } from '../ui/mission-card';
 
 export function ServicesSection() {
   return (
-    <div className="mission-stack">
+    <div className="flex flex-col gap-4">
       <MissionGrid columns={1}>
         {SERVICES.map((service, index) => (
           <MissionCard
@@ -21,15 +21,6 @@ export function ServicesSection() {
         ))}
       </MissionGrid>
       <QuoteForm />
-      {TESTIMONIALS.map((item, index) => (
-        <MissionCard
-          key={item.author}
-          id={`SIG-${String(index + 1).padStart(2, '0')}`}
-          status="signal"
-          title={item.author}
-          body={`"${item.quote}"`}
-        />
-      ))}
       {CONTACT_INFO.calUrl ? (
         <MissionActions>
           <MissionLink href={CONTACT_INFO.calUrl} external>

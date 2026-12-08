@@ -2,8 +2,6 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import * as React from 'react';
-import { PlanetRegistry } from '@/components/canvas/scene-manager/scenes/solar-system/planet/planet-registry';
-import { useNavigationStore } from '@/components/navigation/navigation-store';
 import { cn } from '@/lib/utils';
 import { fadeUpTransition, scaleIn } from '@/lib/motion';
 import type { SectionId } from '@/components/section-loader/section-loader-types';
@@ -18,21 +16,77 @@ interface SectionShellProps {
 
 export function SectionShell({ sectionId, isOpen, onClose, children }: SectionShellProps) {
   const meta = SECTION_META[sectionId];
-  const planetId = useNavigationStore((s) => s.currentPlanetId);
-  const planet = planetId ? PlanetRegistry.get(planetId) : null;
+  const dialogRef = React.useRef<HTMLDivElement>(null);
+  const restoreFocusFrame = React.useRef<number | null>(null);
+  const returnFocusTarget = React.useRef<HTMLElement | null>(null);
 
   React.useEffect(() => {
     if (!isOpen) return;
 
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+    if (restoreFocusFrame.current !== null) {
+      window.cancelAnimationFrame(restoreFocusFrame.current);
+      restoreFocusFrame.current = null;
+    }
+
+    const dialog = dialogRef.current;
+    if (!dialog?.contains(document.activeElement)) {
+      returnFocusTarget.current =
+        document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+          ? document.activeElement
+          : null;
+    }
+    const focusableSelector =
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+    dialog?.querySelector<HTMLElement>('.sector-exit')?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialog) return;
+
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(focusableSelector)
+      ).filter((element) => element.getClientRects().length > 0);
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+
+      const activeElement = document.activeElement;
+      if (event.shiftKey && (activeElement === first || !dialog.contains(activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (activeElement === last || !dialog.contains(activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      restoreFocusFrame.current = window.requestAnimationFrame(() => {
+        restoreFocusFrame.current = null;
+        const target = returnFocusTarget.current;
+        returnFocusTarget.current = null;
+        if (target?.isConnected && !dialog?.contains(target)) {
+          target.focus();
+          return;
+        }
+        document.querySelector<HTMLElement>('[aria-label="Mission control"] button')?.focus();
+      });
+    };
   }, [isOpen, onClose]);
-
-  const sectorCode = planet?.displayName?.toUpperCase() ?? sectionId.toUpperCase();
 
   return (
     <AnimatePresence>
@@ -42,6 +96,8 @@ export function SectionShell({ sectionId, isOpen, onClose, children }: SectionSh
           role="dialog"
           aria-modal="true"
           aria-labelledby={`section-title-${sectionId}`}
+          tabIndex={-1}
+          ref={dialogRef}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -56,29 +112,20 @@ export function SectionShell({ sectionId, isOpen, onClose, children }: SectionSh
             exit="hidden"
             transition={fadeUpTransition(0.05)}
           >
-            <div className="sector-viewport__scan" aria-hidden="true" />
-            <div className="sector-viewport__glow" aria-hidden="true" />
-
             <header className="sector-header">
               <div className="sector-header__meta">
-                <p className="sector-header__telemetry">
-                  <span className="sector-header__pulse" aria-hidden="true" />
-                  SECTOR // {sectorCode} · DEPLOY ACTIVE
-                </p>
+                <p className="sector-header__eyebrow">{meta.eyebrow}</p>
                 <h2 id={`section-title-${sectionId}`} className="sector-header__title">
                   {meta.title}
                 </h2>
                 <p className="sector-header__subtitle">{meta.subtitle}</p>
-                {planet?.description ? (
-                  <p className="sector-header__desc">{planet.description}</p>
-                ) : null}
               </div>
-              <button type="button" className="sector-exit" onClick={onClose} aria-label="Exit sector">
-                Exit sector
+              <button type="button" className="sector-exit" onClick={onClose} aria-label="Close section">
+                Close
               </button>
             </header>
 
-            <div className="sector-body">{children}</div>
+            <div className="sector-body normal-root">{children}</div>
           </motion.div>
         </motion.div>
       ) : null}

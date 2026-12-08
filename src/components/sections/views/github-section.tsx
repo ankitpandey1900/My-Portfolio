@@ -5,13 +5,13 @@ import { MissionActions, MissionCard, MissionGrid, MissionLink, MissionTags } fr
 
 export function GithubSection() {
   return (
-    <div className="mission-stack">
+    <div className="flex flex-col gap-4">
       <MissionGrid>
         <MissionCard
           id="GH-01"
           status="live"
           title="Contributions"
-          tagline="12 month signal"
+          tagline="Contribution status"
           body={GITHUB_STATS.contributions}
         />
         <MissionCard
