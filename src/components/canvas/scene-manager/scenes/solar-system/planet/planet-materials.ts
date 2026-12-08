@@ -8,7 +8,7 @@ const SURFACE_VERTEX = /* glsl */ `
   void main() {
     vec4 worldPosition = modelMatrix * vec4(position, 1.0);
     vWorldPosition = worldPosition.xyz;
-    vNormal = normalize(normalMatrix * normal);
+    vNormal = normalize(mat3(modelMatrix) * normal);
     vViewDirection = normalize(cameraPosition - worldPosition.xyz);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
@@ -85,7 +85,7 @@ export function createEarthMaterial(): THREE.ShaderMaterial {
         vec3 n = normalize(vNormal);
         vec3 sunDir = normalize(uSunDirection);
         vec3 viewDir = normalize(vViewDirection);
-        vec3 p = normalize(vWorldPosition);
+        vec3 p = normalize(vNormal);
 
         float landNoise = fbm(p * 3.2 + vec3(0.0, uTime * 0.008, 0.0));
         float cloudNoise = fbm(p * 5.5 + vec3(uTime * 0.012, 0.0, 0.0));
@@ -98,7 +98,7 @@ export function createEarthMaterial(): THREE.ShaderMaterial {
         albedo = mix(albedo, vec3(0.92, 0.94, 0.96), smoothstep(0.56, 0.78, cloudNoise) * 0.38);
 
         float ndl = dot(n, sunDir);
-        float night = smoothstep(0.05, -0.12, ndl);
+        float night = 1.0 - smoothstep(-0.12, 0.05, ndl);
         float cityMask = fbm(p * 8.0) * continent;
         vec3 cityLights = vec3(1.0, 0.78, 0.38) * pow(cityMask, 2.2) * 1.8;
         float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 3.0);
@@ -130,7 +130,7 @@ export function createMoonMaterial(): THREE.ShaderMaterial {
         vec3 n = normalize(vNormal);
         vec3 sunDir = normalize(uSunDirection);
         vec3 viewDir = normalize(vViewDirection);
-        vec3 p = normalize(vWorldPosition);
+        vec3 p = normalize(vNormal);
 
         float craterField = craterMask(p, 9.0);
         float maria = fbm(p * 3.5);
@@ -139,7 +139,7 @@ export function createMoonMaterial(): THREE.ShaderMaterial {
 
         float ndl = dot(n, sunDir);
         float diffuse = smoothstep(-0.02, 0.95, ndl);
-        float night = smoothstep(0.0, -0.2, ndl);
+        float night = 1.0 - smoothstep(-0.2, 0.0, ndl);
         vec3 earthshine = vec3(0.08, 0.12, 0.18) * night * 0.35;
         float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 3.5);
         vec3 atmosphere = vec3(0.65, 0.78, 0.92) * rim * 0.16;
@@ -176,12 +176,14 @@ export function createMarsMaterial(options: { hero?: boolean } = {}): THREE.Shad
         vec3 n = normalize(vNormal);
         vec3 sunDir = normalize(uSunDirection);
         vec3 viewDir = normalize(vViewDirection);
-        vec3 p = normalize(vWorldPosition);
+        vec3 p = normalize(vNormal);
         float lat = p.y;
 
         float terrain = fbm(p * (4.2 * uDetail) + vec3(uTime * 0.004, 0.0, 0.0));
         float canyons = fbm(p * vec3(1.2, 8.0, 1.2) * uDetail);
-        float canyonMask = smoothstep(0.58, 0.72, canyons) * smoothstep(0.15, 0.0, abs(p.x + p.z * 0.35));
+        float canyonMask =
+          smoothstep(0.58, 0.72, canyons) *
+          (1.0 - smoothstep(0.0, 0.15, abs(p.x + p.z * 0.35)));
 
         vec3 rustHigh = vec3(0.72, 0.34, 0.18);
         vec3 rustLow = vec3(0.48, 0.2, 0.1);
@@ -228,7 +230,7 @@ export function createMercuryMaterial(): THREE.ShaderMaterial {
         vec3 n = normalize(vNormal);
         vec3 sunDir = normalize(uSunDirection);
         vec3 viewDir = normalize(vViewDirection);
-        vec3 p = normalize(vWorldPosition);
+        vec3 p = normalize(vNormal);
 
         float craterField = craterMask(p, 11.0);
         float plains = fbm(p * 4.5);
@@ -261,7 +263,7 @@ export function createVenusMaterial(): THREE.ShaderMaterial {
         vec3 n = normalize(vNormal);
         vec3 sunDir = normalize(uSunDirection);
         vec3 viewDir = normalize(vViewDirection);
-        vec3 p = normalize(vWorldPosition);
+        vec3 p = normalize(vNormal);
 
         float swirl = fbm(p * 2.8 + vec3(uTime * 0.018, uTime * 0.012, 0.0));
         float streaks = fbm(p * vec3(0.8, 6.0, 0.8) + vec3(uTime * 0.008, 0.0, 0.0));
@@ -300,15 +302,15 @@ export function createPlutoMaterial(): THREE.ShaderMaterial {
         vec3 n = normalize(vNormal);
         vec3 sunDir = normalize(uSunDirection);
         vec3 viewDir = normalize(vViewDirection);
-        vec3 p = normalize(vWorldPosition);
+        vec3 p = normalize(vNormal);
 
-        float heart = smoothstep(0.35, 0.0, length(p.xz - vec2(0.25, 0.15)));
+        float heart = smoothstep(0.82, 0.94, dot(p, sunDir));
         float ice = fbm(p * 5.0);
         vec3 albedo = mix(vec3(0.42, 0.4, 0.38), vec3(0.78, 0.72, 0.66), ice);
         albedo = mix(albedo, vec3(0.88, 0.82, 0.74), heart * 0.55);
 
         vec3 lit = applyLighting(albedo, n, sunDir, viewDir, 0.9, 0.06);
-        float night = smoothstep(0.05, -0.1, dot(n, sunDir));
+        float night = 1.0 - smoothstep(-0.1, 0.05, dot(n, sunDir));
         lit += vec3(0.85, 0.65, 0.38) * uEmissiveIntensity * night;
         gl_FragColor = vec4(lit, 1.0);
       }
@@ -346,14 +348,18 @@ export function createGasGiantMaterial(
         vec3 n = normalize(vNormal);
         vec3 sunDir = normalize(uSunDirection);
         vec3 viewDir = normalize(vViewDirection);
-        vec3 p = normalize(vWorldPosition);
+        vec3 p = normalize(vNormal);
 
         float lat = p.y;
         float turbulence = fbm(p * 2.2 + vec3(uTime * 0.015, 0.0, 0.0));
         float bandMix = sin(lat * 16.0 + turbulence * 3.2 + uTime * 0.025) * 0.5 + 0.5;
         vec3 albedo = mix(uColorA, uColorB, bandMix);
         albedo = mix(albedo, uColorC, pow(abs(lat), 1.6) * 0.38);
-        albedo = mix(albedo, uStorm, smoothstep(0.18, 0.0, length(p.xz - vec2(0.32, 0.08))) * 0.5);
+        albedo = mix(
+          albedo,
+          uStorm,
+          (1.0 - smoothstep(0.0, 0.18, length(p.xz - vec2(0.32, 0.08)))) * 0.5
+        );
 
         float ndl = max(dot(n, sunDir), 0.0);
         float rim = pow(1.0 - max(dot(n, viewDir), 0.0), 3.0);
@@ -394,14 +400,14 @@ export function createIceGiantMaterial(
         vec3 n = normalize(vNormal);
         vec3 sunDir = normalize(uSunDirection);
         vec3 viewDir = normalize(vViewDirection);
-        vec3 p = normalize(vWorldPosition);
+        vec3 p = normalize(vNormal);
 
         float lat = p.y;
         float bandMix = sin(lat * 12.0 + fbm(p * 3.0) * 2.0 + uTime * 0.012) * 0.5 + 0.5;
         vec3 albedo = mix(uDeep, uMid, bandMix);
         albedo = mix(albedo, uHighlight, pow(abs(lat), 2.0) * 0.28);
 
-        float storm = smoothstep(0.22, 0.0, length(p.xz - vec2(-0.2, 0.35)));
+        float storm = 1.0 - smoothstep(0.0, 0.22, length(p.xz - vec2(-0.2, 0.35)));
         albedo = mix(albedo, vec3(0.95, 0.98, 1.0), storm * 0.35);
 
         float ndl = max(dot(n, sunDir), 0.0);
@@ -445,14 +451,14 @@ export function createRockyPlanetMaterial(
         vec3 n = normalize(vNormal);
         vec3 sunDir = normalize(uSunDirection);
         vec3 viewDir = normalize(vViewDirection);
-        vec3 p = normalize(vWorldPosition);
+        vec3 p = normalize(vNormal);
 
         float surface = fbm(p * 5.0);
         vec3 albedo = mix(uColorA, uColorB, surface);
         albedo *= 0.86 + craterMask(p, 7.0) * 0.2;
 
         vec3 lit = applyLighting(albedo, n, sunDir, viewDir, 0.9, 0.06);
-        float night = smoothstep(0.05, -0.1, dot(n, sunDir));
+        float night = 1.0 - smoothstep(-0.1, 0.05, dot(n, sunDir));
         lit += uEmissive * uEmissiveIntensity * night;
         gl_FragColor = vec4(lit, 1.0);
       }

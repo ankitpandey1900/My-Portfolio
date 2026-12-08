@@ -47,15 +47,15 @@ export class CameraTargetResolver {
     cameraDistance?: number
   ): THREE.Vector3 {
     const distance = cameraDistance ?? planetRadius * 4.2;
-    const outward = planetPosition.clone();
+    const sunward = planetPosition.clone().negate();
 
-    if (outward.lengthSq() < 0.001) {
-      outward.set(0, 0, 1);
+    if (sunward.lengthSq() < 0.001) {
+      sunward.set(0, 0, 1);
     } else {
-      outward.normalize();
+      sunward.normalize();
     }
 
-    const elevated = new THREE.Vector3(outward.x, outward.y + 0.12, outward.z).normalize();
+    const elevated = new THREE.Vector3(sunward.x, sunward.y + 0.12, sunward.z).normalize();
 
     return planetPosition.clone().add(elevated.multiplyScalar(distance));
   }

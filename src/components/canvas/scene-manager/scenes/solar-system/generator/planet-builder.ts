@@ -31,7 +31,7 @@ function createSpecializedMaterial(entry: PlanetManifestEntry): THREE.Material {
       return createIceGiantMaterial('#48a8c0', '#78d8e8', '#a8f8f8');
     case 'neptune-contact':
       return createIceGiantMaterial('#142838', '#2a5878', '#6a98c0');
-    case 'pluto-contact':
+    case 'pluto-freelance':
       return createPlutoMaterial();
     default: {
       const [colorA, colorB] = entry.colorPalette;
